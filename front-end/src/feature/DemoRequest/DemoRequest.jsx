@@ -1,13 +1,7 @@
 "use client";
 import { privacyHref } from "@/src/feature/Privacy/links";
 import { useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  CheckCircle2,
-  Mail,
-  LoaderCircle,
-} from "lucide-react";
+import { Check, CheckCircle2, Mail, LoaderCircle } from "lucide-react";
 import { Button } from "@/src/ui/button";
 import {
   Dialog,
@@ -25,6 +19,7 @@ export default function DemoForm({ c, locale }) {
   const [error, setError] = useState("");
   async function submit(e) {
     e.preventDefault();
+    if (status === "sending") return;
     const form = new FormData(e.currentTarget);
     const data = {
       firstName: form.get("firstName"),
@@ -61,8 +56,8 @@ export default function DemoForm({ c, locale }) {
         }
       }}
     >
-      <DialogContent className="demo-dialog">
-        <div className="dialog-icon">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl bg-background p-6 sm:p-8">
+        <div className="grid size-12 place-items-center rounded-xl bg-secondary text-primary">
           {status === "success" ? <CheckCircle2 /> : <Mail />}
         </div>
         <DialogTitle>
@@ -72,13 +67,19 @@ export default function DemoForm({ c, locale }) {
           {status === "success" ? c.successText : c.formDesc}
         </DialogDescription>
         {status === "success" ? (
-          <Button className="primary-btn" onClick={() => setDemoOpen(false)}>
+          <Button
+            className="min-h-11 px-5 py-2.5 text-sm"
+            onClick={() => setDemoOpen(false)}
+          >
             {c.done}
             <Check />
           </Button>
         ) : (
-          <form onSubmit={submit} className="demo-form">
-            <div className="name-fields">
+          <form
+            onSubmit={submit}
+            className="grid gap-5 [&_label]:grid [&_label]:gap-2 [&_label]:text-sm"
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
               <label htmlFor="firstName">
                 {c.firstName}
                 <Input
@@ -115,13 +116,16 @@ export default function DemoForm({ c, locale }) {
                 disabled={status === "sending"}
               />
             </label>
-            <div className="honeypot" aria-hidden="true">
+            <div
+              className="pointer-events-none absolute -left-[10000px] opacity-0"
+              aria-hidden="true"
+            >
               <label>
                 Website
                 <input name="website" tabIndex={-1} autoComplete="off" />
               </label>
             </div>
-            <label className="consent">
+            <label className="!flex items-start gap-3 text-sm leading-relaxed text-muted-foreground [&_input]:mt-1 [&_input]:size-4 [&_input]:shrink-0 [&_input]:accent-primary">
               <input
                 type="checkbox"
                 name="consent"
@@ -130,25 +134,29 @@ export default function DemoForm({ c, locale }) {
               />
               <span>{c.consent}</span>
             </label>
-            <a href={privacyHref(locale)} target="_blank" rel="noopener noreferrer"
-              className="text-sm text-primary underline underline-offset-4">
+            <a
+              href={privacyHref(locale)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-primary underline underline-offset-4"
+            >
               {c.privacy}
             </a>
             {error && (
-              <p role="alert" className="form-error">
+              <p role="alert" className="text-sm text-destructive">
                 {error}
               </p>
             )}
             <Button
               type="submit"
-              className="primary-btn w-full"
+              className="min-h-11 px-5 py-2.5 text-sm w-full"
               disabled={status === "sending"}
             >
               {status === "sending" ? c.sending : c.submit}
               {status === "sending" ? (
                 <LoaderCircle className="animate-spin" />
               ) : (
-                <ArrowUpRight />
+                <Mail />
               )}
             </Button>
           </form>

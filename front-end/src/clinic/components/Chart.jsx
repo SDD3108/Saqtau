@@ -5,7 +5,12 @@ export default function Chart({ scans = [], baseline, events = [], timezone }) {
   const points = [...scans]
     .filter((x) => Number.isFinite(x.bpm) && x.takenAt)
     .sort((a, b) => new Date(a.takenAt) - new Date(b.takenAt));
-  if (!points.length) return <div className="empty">{t("noData")}</div>;
+  if (!points.length)
+    return (
+      <div className="flex min-h-56 flex-col items-center justify-center gap-4 p-6 text-center text-muted-foreground [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-foreground [&_p]:max-w-sm [&_p]:text-sm">
+        {t("noData")}
+      </div>
+    );
   const width = 700,
     height = 235,
     pad = 38;
@@ -39,7 +44,7 @@ export default function Chart({ scans = [], baseline, events = [], timezone }) {
   return (
     <>
       <svg
-        className="chart"
+        className="block h-auto w-full"
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={t("trend")}
@@ -57,7 +62,11 @@ export default function Chart({ scans = [], baseline, events = [], timezone }) {
                 stroke="#e8ecdf"
                 strokeDasharray="3 5"
               />
-              <text x="5" y={y(v) + 4} className="chart-label">
+              <text
+                x="5"
+                y={y(v) + 4}
+                className="fill-muted-foreground text-[14px]"
+              >
                 {Math.round(v)}
               </text>
             </g>
@@ -158,7 +167,7 @@ export default function Chart({ scans = [], baseline, events = [], timezone }) {
                 x={x(i)}
                 y={height - 3}
                 textAnchor="middle"
-                className="chart-label"
+                className="fill-muted-foreground text-[14px]"
               >
                 {fmt(p.takenAt, { timeZone: timezone })}
               </text>
@@ -166,17 +175,17 @@ export default function Chart({ scans = [], baseline, events = [], timezone }) {
           </g>
         ))}
       </svg>
-      <div className="chart-legend">
+      <div className="mt-4 flex flex-wrap gap-4 text-sm text-muted-foreground [&_span]:flex [&_span]:items-center [&_span]:gap-2 [&_i]:block [&_i]:h-2 [&_i]:w-4 [&_i]:rounded-sm [&_i]:bg-secondary">
         <span>
           <i />
           {t("usual")}
         </span>
         <span>
-          <i className="dot" />
+          <i className="!size-2 !rounded-full !bg-primary/70" />
           {t("taken")} / {t("skipped")}
         </span>
         <span>
-          <i className="line" />
+          <i className="!w-px !bg-amber-700" />
           {t("doseChanged")}
         </span>
       </div>

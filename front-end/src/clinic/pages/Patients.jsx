@@ -1,4 +1,6 @@
 "use client";
+import { Card } from "@/src/ui/card";
+import { NativeSelect } from "@/src/ui/native-select";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Users, Activity, Plus, Clock, Search } from "lucide-react";
@@ -46,9 +48,12 @@ export function PatientForm({ onClose, onCreated }) {
       description={t("adultOnly")}
       onClose={() => !busy && onClose()}
     >
-      <form onSubmit={submit} className="form-stack">
+      <form
+        onSubmit={submit}
+        className="grid gap-5 [&>fieldset]:grid [&>fieldset]:min-w-0 [&>fieldset]:gap-5"
+      >
         <fieldset disabled={busy}>
-          <div className="form-grid">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t("name")} name="name" maxLength={200} required />
             <Field
               label={t("patientNumber")}
@@ -63,11 +68,11 @@ export function PatientForm({ onClose, onCreated }) {
               required
             />
             <Field label={t("sex")}>
-              <select name="sex">
+              <NativeSelect name="sex">
                 <option value="female">{t("female")}</option>
                 <option value="male">{t("male")}</option>
                 <option value="unspecified">{t("unspecified")}</option>
-              </select>
+              </NativeSelect>
             </Field>
             <Field
               label={t("phone")}
@@ -78,26 +83,26 @@ export function PatientForm({ onClose, onCreated }) {
               required
             />
             <Field label={t("months")}>
-              <select name="months">
+              <NativeSelect name="months">
                 {[1, 3, 6].map((n) => (
                   <option key={n} value={n}>
                     {n}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </Field>
           </div>
         </fieldset>
         {error && <ErrorBox error={error} />}{" "}
         {error?.existingPatientId && (
           <Link
-            className="text-link"
+            className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
             href={`/doctor/patients/${encodeURIComponent(error.existingPatientId)}`}
           >
             {t("openPatient")}
           </Link>
         )}
-        <div className="form-actions">
+        <div className="mt-3 flex flex-wrap justify-end gap-3 border-t pt-5">
           <Btn variant="outline" disabled={busy} onClick={onClose}>
             {t("cancel")}
           </Btn>
@@ -132,9 +137,11 @@ export default function Patients({ user }) {
   const counts = r.data?.counts;
   return (
     <>
-      <div className="page-heading">
+      <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-center [&_h1]:text-3xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_p]:mt-2 [&_p]:text-sm [&_p]:text-muted-foreground">
         <div>
-          <p className="eyebrow">SaqtauDr / {t("overview")}</p>
+          <p className="mb-5 flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-primary">
+            SaqtauDr / {t("overview")}
+          </p>
           <h1>{t("patients")}</h1>
           <p>{t("patientIntro")}</p>
         </div>
@@ -143,14 +150,14 @@ export default function Patients({ user }) {
           {t("addPatient")}
         </Btn>
       </div>
-      <div className="metrics-grid">
+      <div className="mb-7 grid gap-4 sm:grid-cols-3">
         {[
           ["all", Users],
           ["active", Activity],
           ["attention", Clock],
         ].map(([id, Icon]) => (
-          <div
-            className={`metric-card ${id === "attention" ? "highlight" : ""}`}
+          <Card
+            className={`rounded-2xl border bg-card p-5 sm:p-6 [&>div]:flex [&>div]:justify-between [&>div]:text-muted-foreground [&_p]:text-sm [&_strong]:mt-3 [&_strong]:block [&_strong]:text-4xl [&_strong]:font-medium [&_strong]:tracking-tight ${id === "attention" ? "border-primary/20 bg-secondary" : ""}`}
             key={id}
           >
             <div>
@@ -158,11 +165,11 @@ export default function Patients({ user }) {
               <Icon size={18} />
             </div>
             <strong>{counts?.[id] ?? "—"}</strong>
-          </div>
+          </Card>
         ))}
       </div>
-      <div className="toolbar">
-        <div className="filter-tabs">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 [&_input]:sm:max-w-sm">
+        <div className="flex max-w-full gap-1 overflow-x-auto rounded-xl bg-secondary/60 p-1 [&_button]:min-h-11 [&_button]:shrink-0 [&_button]:rounded-lg [&_button]:px-4 [&_button]:text-sm [&_button]:text-muted-foreground [&_button[aria-pressed=true]]:bg-card [&_button[aria-pressed=true]]:text-primary [&_button[aria-pressed=true]]:shadow-sm">
           {["all", "attention", "active", "archive"].map((f) => (
             <button
               key={f}
@@ -184,7 +191,7 @@ export default function Patients({ user }) {
           aria-label={t("search")}
         />
       </div>
-      <div className="panel">
+      <Card className="mb-6 min-w-0 overflow-hidden rounded-2xl border bg-card text-card-foreground">
         {r.loading ? (
           <Loading />
         ) : r.error ? (
@@ -217,8 +224,8 @@ export default function Patients({ user }) {
               {r.data.items.map((p) => (
                 <tr key={p.id}>
                   <td>
-                    <div className="patient-cell">
-                      <span className="avatar">
+                    <div className="flex items-center gap-3 [&>div]:grid [&>div]:gap-1 [&_strong]:font-medium [&_small]:text-sm [&_small]:text-muted-foreground [&_a:hover]:underline">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-medium text-primary">
                         {p.name
                           .split(" ")
                           .map((n) => n[0])
@@ -267,7 +274,7 @@ export default function Patients({ user }) {
                     {p.adherence === null || p.adherence === undefined ? (
                       "—"
                     ) : (
-                      <div className="adherence">
+                      <div className="flex items-center gap-2 [&_i]:block [&_i]:h-1.5 [&_i]:w-12 [&_i]:overflow-hidden [&_i]:rounded-full [&_i]:bg-secondary [&_b]:block [&_b]:h-full [&_b]:bg-primary/70">
                         <span>{p.adherence}%</span>
                         <i>
                           <b
@@ -288,7 +295,7 @@ export default function Patients({ user }) {
                 </tr>
               ))}
             </Table>
-            <div className="pagination">
+            <div className="flex flex-wrap items-center justify-end gap-4 border-t p-4 text-sm text-muted-foreground">
               <span>
                 {t("total")}: {r.data.total}
               </span>
@@ -308,8 +315,10 @@ export default function Patients({ user }) {
             </div>
           </>
         )}
-      </div>
-      <p className="help-inline">{t("clinicalNote")}</p>
+      </Card>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        {t("clinicalNote")}
+      </p>
       {add && (
         <PatientForm onClose={() => setAdd(false)} onCreated={r.reload} />
       )}

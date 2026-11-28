@@ -1,4 +1,6 @@
 "use client";
+import { Card } from "@/src/ui/card";
+import { Textarea } from "@/src/ui/textarea";
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { useLocale } from "@/src/common/locale/LocaleProvider";
@@ -50,7 +52,7 @@ export function MedicineForm({
         onSaved();
       }}
     >
-      <p className="help-inline">
+      <p className="text-sm leading-relaxed text-muted-foreground">
         {t("maxCourse")} {t("until")}: {patient.observationEnd}
       </p>
       <Field
@@ -68,7 +70,7 @@ export function MedicineForm({
         defaultValue={medicine?.dose || ""}
       />
       <Field label={t("instructions")}>
-        <textarea
+        <Textarea
           name="instructions"
           maxLength={4000}
           defaultValue={medicine?.instructions || initialInstructions}
@@ -81,7 +83,7 @@ export function MedicineForm({
         required
         defaultValue={medicine?.times.join(", ") || ""}
       />
-      <div className="form-grid">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field
           label={t("startDate")}
           type="date"
@@ -111,7 +113,7 @@ export default function Treatment({ id, patient, editable }) {
     [stop, setStop] = useState(null);
   return (
     <>
-      <div className="page-heading">
+      <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-center [&_h1]:text-3xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_p]:mt-2 [&_p]:text-sm [&_p]:text-muted-foreground">
         <div>
           <h2 style={{ fontSize: 22 }}>{t("treatment")}</h2>
           <p>{t("patientReported")}</p>
@@ -126,12 +128,15 @@ export default function Treatment({ id, patient, editable }) {
       ) : r.error ? (
         <ErrorBox error={r.error} onRetry={r.reload} />
       ) : !r.data?.items.length ? (
-        <div className="panel">
+        <Card className="mb-6 min-w-0 overflow-hidden rounded-2xl border bg-card text-card-foreground">
           <Empty title={t("noTreatment")} />
-        </div>
+        </Card>
       ) : (
         r.data.items.map((m) => (
-          <article className="panel med-card" key={m.id}>
+          <article
+            className="mb-6 min-w-0 overflow-hidden rounded-2xl border bg-card text-card-foreground p-4 sm:p-6 [&>header]:flex [&>header]:flex-wrap [&>header]:justify-between [&>header]:gap-3 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-medium [&_p]:text-sm [&_p]:text-muted-foreground"
+            key={m.id}
+          >
             <header>
               <div>
                 <h3>{m.name}</h3>
@@ -145,7 +150,7 @@ export default function Treatment({ id, patient, editable }) {
             <p style={{ marginTop: 15 }}>
               {fmt(m.startDate)} — {fmt(m.endDate)} · {t("version")} {m.version}
             </p>
-            <div className="intakes">
+            <div className="my-6 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7 [&>div]:grid [&>div]:gap-2 [&>div]:rounded-lg [&>div]:bg-muted [&>div]:p-3 [&>div]:text-center [&>div]:text-sm [&_small]:text-sm">
               {m.intakes?.map((day, i) => (
                 <div key={day.id || i}>
                   <strong>{fmt(day.date)}</strong>
@@ -167,7 +172,9 @@ export default function Treatment({ id, patient, editable }) {
             </div>
             {m.history?.length > 0 && (
               <details>
-                <summary className="text-link">{t("versionHistory")}</summary>
+                <summary className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80">
+                  {t("versionHistory")}
+                </summary>
                 {m.history.map((v, i) => (
                   <p key={i}>
                     {t("version")} {v.version} · {v.dose} · {fmt(v.startDate)} —{" "}
@@ -177,11 +184,20 @@ export default function Treatment({ id, patient, editable }) {
               </details>
             )}
             {m.active && editable && (
-              <div className="button-row" style={{ marginTop: 20 }}>
-                <button className="text-link" onClick={() => setEdit(m)}>
+              <div
+                className="flex flex-wrap items-center gap-3"
+                style={{ marginTop: 20 }}
+              >
+                <button
+                  className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                  onClick={() => setEdit(m)}
+                >
                   {t("edit")}
                 </button>
-                <button className="text-link" onClick={() => setStop(m)}>
+                <button
+                  className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                  onClick={() => setStop(m)}
+                >
                   {t("stopMedicine")}
                 </button>
               </div>
@@ -213,7 +229,7 @@ export default function Treatment({ id, patient, editable }) {
         >
           <p>{stop.name}</p>
           <Field label={t("notes")}>
-            <textarea name="reason" required minLength={3} maxLength={1000} />
+            <Textarea name="reason" required minLength={3} maxLength={1000} />
           </Field>
         </ActionForm>
       )}

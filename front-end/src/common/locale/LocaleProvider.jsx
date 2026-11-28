@@ -5,6 +5,7 @@ import {
   useEffect,
   useSyncExternalStore,
 } from "react";
+import { Button } from "@/src/ui/button";
 import { messages } from "./messages";
 const Context = createContext(null),
   listeners = new Set(),
@@ -82,20 +83,26 @@ export function useLocale() {
 export function LanguagePicker() {
   const { locale, setLocale, t } = useLocale();
   return (
-    <div className="language-picker" role="group" aria-label={t("language")}>
+    <div
+      className="flex shrink-0 items-center gap-0.5 rounded-lg bg-muted p-1"
+      role="group"
+      aria-label={t("language")}
+    >
       {[
         ["ru", "RU"],
         ["en", "EN"],
         ["kk", "ҚАЗ"],
       ].map(([id, label]) => (
-        <button
+        <Button
+          variant="ghost"
+          className="min-h-9 px-2.5 text-sm aria-pressed:bg-card aria-pressed:text-primary aria-pressed:shadow-sm"
           key={id}
           type="button"
           aria-pressed={locale === id}
           onClick={() => setLocale(id)}
         >
           {label}
-        </button>
+        </Button>
       ))}
     </div>
   );

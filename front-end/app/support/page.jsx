@@ -16,10 +16,8 @@ const copy = {
       "Не получается войти, пройти проверку или пригласить близкого? Напишите команде приложения.",
     label: "Электронная почта поддержки",
     help: "Что указать в письме",
-    tip:
-      "Укажите модель телефона, версию iOS или Android и версию приложения. Опишите, что вы нажали и что появилось на экране.",
-    privacy:
-      "Не отправляйте пароли, коды входа или результаты измерений.",
+    tip: "Укажите модель телефона, версию iOS или Android и версию приложения. Опишите, что вы нажали и что появилось на экране.",
+    privacy: "Не отправляйте пароли, коды входа или результаты измерений.",
   },
   en: {
     home: "Home",
@@ -28,8 +26,7 @@ const copy = {
       "Need help signing in, completing a check-in or inviting a family member? Email the app team.",
     label: "Support email",
     help: "What to include",
-    tip:
-      "Include your phone model, iOS or Android version and app version. Tell us what you tapped and what appeared on screen.",
+    tip: "Include your phone model, iOS or Android version and app version. Tell us what you tapped and what appeared on screen.",
     privacy:
       "Please leave out passwords, sign-in codes and measurement results.",
   },
@@ -40,8 +37,7 @@ const copy = {
       "Аккаунтқа кіре алмайсыз ба, тексеруден өту немесе отбасы мүшесін шақыру қиын болып тұр ма? Бізге жазыңыз.",
     label: "Қолдау қызметінің электрондық поштасы",
     help: "Хатта не жазу керек?",
-    tip:
-      "Телефон моделін, iOS немесе Android нұсқасын және қолданба нұсқасын көрсетіңіз. Нені басқаныңызды және экранда не көрінгенін сипаттаңыз.",
+    tip: "Телефон моделін, iOS немесе Android нұсқасын және қолданба нұсқасын көрсетіңіз. Нені басқаныңызды және экранда не көрінгенін сипаттаңыз.",
     privacy:
       "Құпиясөздерді, кіру кодтарын немесе өлшеу нәтижелерін жібермеңіз.",
   },
@@ -64,7 +60,7 @@ export default async function SupportPage({ searchParams }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link href="/" className="text-primary">
-          ← {t.home}
+          {t.home}
         </Link>
 
         <nav aria-label="Language" className="flex flex-wrap gap-3">
@@ -88,7 +84,12 @@ export default async function SupportPage({ searchParams }) {
       </div>
 
       <h1 className="mt-16 text-4xl font-semibold">{t.title}</h1>
-      <SupportForm locale={lang} />
+      <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+        {t.intro}
+      </p>
+      <div className="my-10">
+        <SupportForm locale={lang} />
+      </div>
 
       <h2 className="text-xl font-semibold">{t.help}</h2>
       <p className="mt-3 leading-relaxed">{t.tip}</p>

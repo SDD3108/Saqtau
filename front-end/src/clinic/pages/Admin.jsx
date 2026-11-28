@@ -1,4 +1,7 @@
 "use client";
+import { Card } from "@/src/ui/card";
+import { NativeSelect } from "@/src/ui/native-select";
+import { Textarea } from "@/src/ui/textarea";
 import { useState, useEffect } from "react";
 import { Plus, Download, ArrowRightLeft, KeyRound } from "lucide-react";
 import { useLocale } from "@/src/common/locale/LocaleProvider";
@@ -134,13 +137,15 @@ export default function Admin({ section }) {
   }
   return (
     <>
-      <div className="page-heading">
+      <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-center [&_h1]:text-3xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_p]:mt-2 [&_p]:text-sm [&_p]:text-muted-foreground">
         <div>
-          <p className="eyebrow">SaqtauDr / {t("admin")}</p>
+          <p className="mb-5 flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-primary">
+            SaqtauDr / {t("admin")}
+          </p>
           <h1>{t(operation)}</h1>
         </div>
         {operation !== "audit" && (
-          <div className="button-row">
+          <div className="flex flex-wrap items-center gap-3">
             {operation === "doctors" && (
               <Btn
                 variant="outline"
@@ -160,7 +165,7 @@ export default function Admin({ section }) {
           </div>
         )}
       </div>
-      <div className="toolbar">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 [&_input]:sm:max-w-sm">
         <input
           aria-label={t("search")}
           placeholder={t(operation === "audit" ? "auditSearch" : "search")}
@@ -168,7 +173,7 @@ export default function Admin({ section }) {
           onChange={(e) => setQ(e.target.value)}
         />
       </div>
-      <div className="panel">
+      <Card className="mb-6 min-w-0 overflow-hidden rounded-2xl border bg-card text-card-foreground">
         {r.loading ? (
           <Loading />
         ) : r.error ? (
@@ -204,12 +209,15 @@ export default function Admin({ section }) {
                   <Badge value={c.status} />
                 </td>
                 <td>
-                  <div className="table-actions">
-                    <button className="text-link" onClick={() => setEdit(c)}>
+                  <div className="flex items-center gap-3">
+                    <button
+                      className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                      onClick={() => setEdit(c)}
+                    >
                       {t("edit")}
                     </button>
                     <button
-                      className="text-link"
+                      className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                       onClick={() => setExportClinic(c)}
                     >
                       {t("export")}
@@ -244,12 +252,15 @@ export default function Admin({ section }) {
                   <Badge value={d.active ? "active" : "inactive"} />
                 </td>
                 <td>
-                  <div className="table-actions">
-                    <button className="text-link" onClick={() => setEdit(d)}>
+                  <div className="flex items-center gap-3">
+                    <button
+                      className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                      onClick={() => setEdit(d)}
+                    >
                       {t("edit")}
                     </button>
                     <button
-                      className="text-link"
+                      className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                       onClick={() =>
                         setAction({ type: "deactivate", doctor: d })
                       }
@@ -257,7 +268,7 @@ export default function Admin({ section }) {
                       {t(d.active ? "deactivate" : "activateDoctor")}
                     </button>
                     <button
-                      className="text-link"
+                      className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                       onClick={() => setAction({ type: "reset2fa", doctor: d })}
                     >
                       {t("reset2fa")}
@@ -288,7 +299,7 @@ export default function Admin({ section }) {
           </Table>
         )}
         {r.data && (
-          <div className="pagination">
+          <div className="flex flex-wrap items-center justify-end gap-4 border-t p-4 text-sm text-muted-foreground">
             <span>
               {t("total")}: {r.data.total}
             </span>
@@ -304,7 +315,7 @@ export default function Admin({ section }) {
             </button>
           </div>
         )}
-      </div>
+      </Card>
       {edit && (
         <ActionForm
           title={t(
@@ -326,7 +337,7 @@ export default function Admin({ section }) {
           />
           {operation === "clinics" ? (
             <>
-              <div className="form-grid">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <Field
                   label={t("country")}
                   name="country"
@@ -347,14 +358,14 @@ export default function Admin({ section }) {
                   defaultValue={edit.timezone || "Asia/Almaty"}
                 />
                 <Field label={t("language")}>
-                  <select
+                  <NativeSelect
                     name="language"
                     defaultValue={edit.language || locale}
                   >
                     <option value="ru">Русский</option>
                     <option value="en">English</option>
                     <option value="kk">Қазақша</option>
-                  </select>
+                  </NativeSelect>
                 </Field>
                 <Field
                   label={t("contract")}
@@ -378,10 +389,13 @@ export default function Admin({ section }) {
                 defaultValue={edit.contactEmail || ""}
               />
               <Field label={t("status")}>
-                <select name="status" defaultValue={edit.status || "active"}>
+                <NativeSelect
+                  name="status"
+                  defaultValue={edit.status || "active"}
+                >
                   <option value="active">{t("active")}</option>
                   <option value="inactive">{t("inactive")}</option>
-                </select>
+                </NativeSelect>
               </Field>
             </>
           ) : (
@@ -400,7 +414,7 @@ export default function Admin({ section }) {
                 defaultValue={edit.specialty || ""}
               />
               <Field label={t("clinic")}>
-                <select
+                <NativeSelect
                   name="clinicId"
                   required
                   disabled={!!edit.id}
@@ -412,9 +426,11 @@ export default function Admin({ section }) {
                       {c.name}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </Field>
-              <p className="help-inline">{t("inviteDoctorHint")}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {t("inviteDoctorHint")}
+              </p>
             </>
           )}
         </ActionForm>
@@ -433,7 +449,7 @@ export default function Admin({ section }) {
           }}
         >
           <p>{action.doctor.name}</p>
-          <label className="check-field">
+          <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground [&_input]:mt-1 [&_input]:size-4 [&_input]:shrink-0 [&_input]:accent-primary">
             <input type="checkbox" required />
             <span>{t("acknowledge")}</span>
           </label>
@@ -454,14 +470,14 @@ export default function Admin({ section }) {
         >
           <p>{action.doctor.name}</p>
           <Field label={t("evidence")}>
-            <textarea
+            <Textarea
               name="evidence"
               required
               minLength={10}
               maxLength={2000}
             />
           </Field>
-          <label className="check-field">
+          <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground [&_input]:mt-1 [&_input]:size-4 [&_input]:shrink-0 [&_input]:accent-primary">
             <input type="checkbox" required />
             <span>{t("acknowledge")}</span>
           </label>
@@ -495,7 +511,7 @@ export default function Admin({ section }) {
           }}
         >
           <Field label={t("fromDoctor")}>
-            <select
+            <NativeSelect
               value={from}
               onChange={(e) => setFrom(e.target.value)}
               required
@@ -506,10 +522,10 @@ export default function Admin({ section }) {
                   {d.name}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
           <Field label={t("toDoctor")}>
-            <select name="toDoctorId" key={from} required>
+            <NativeSelect name="toDoctorId" key={from} required>
               <option value="">—</option>
               {doctors.data?.items
                 .filter(
@@ -524,10 +540,10 @@ export default function Admin({ section }) {
                     {d.name}
                   </option>
                 ))}
-            </select>
+            </NativeSelect>
           </Field>
           <Field label={t("singlePatient")} name="patientId" maxLength={100} />
-          <label className="check-field">
+          <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground [&_input]:mt-1 [&_input]:size-4 [&_input]:shrink-0 [&_input]:accent-primary">
             <input type="checkbox" required />
             <span>{t("acknowledge")}</span>
           </label>

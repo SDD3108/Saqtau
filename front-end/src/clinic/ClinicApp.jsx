@@ -122,15 +122,18 @@ function App({ segments = [], admin = false }) {
     );
   if ((admin && user.role !== "admin") || (!admin && user.role !== "doctor"))
     return (
-      <div className="wrap section">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 py-16 md:py-24 [&_h2]:max-w-3xl [&_h2]:whitespace-pre-line [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:leading-tight [&_h2]:tracking-tight md:[&_h2]:text-5xl">
         <ErrorBox error={{ code: "forbidden" }} />
         <Link
           href={user.role === "admin" ? "/admin" : "/doctor"}
-          className="text-link"
+          className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
         >
           {t("continue")}
         </Link>
-        <button className="text-link" onClick={logout}>
+        <button
+          className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+          onClick={logout}
+        >
           {t("logout")}
         </button>
       </div>
@@ -151,14 +154,14 @@ function App({ segments = [], admin = false }) {
     <SidebarProvider>
       <Sidebar>
         <Brand doctor href={base} />
-        <p className="sidebar-caption">
+        <p className="hidden px-3 py-5 text-xs font-semibold tracking-widest text-muted-foreground md:block">
           {admin ? "SAQTAU TEAM" : "CLINIC WORKSPACE"}
         </p>
         <SidebarContent>
           <nav aria-label={t("overview")}>
             {links.map(([id, Icon]) => (
               <Link
-                className="sidebar-link"
+                className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary aria-[current=page]:bg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-primary md:flex-row md:justify-start md:gap-3 md:px-4"
                 key={id}
                 href={`${base}/${id}`}
                 aria-current={section === id ? "page" : undefined}
@@ -172,8 +175,10 @@ function App({ segments = [], admin = false }) {
         <SidebarFooter>
           <Link href={`/support?lang=${locale}`}>{t("help")}</Link>
           <Link href={`/privacy?lang=${locale}`}>{t("privacy")}</Link>
-          <div className="profile-chip">
-            <span className="avatar">{user.name?.slice(0, 1)}</span>
+          <div className="flex items-center gap-3 border-t pt-5 [&>div]:grid [&>div]:min-w-0 [&_strong]:truncate [&_strong]:text-sm [&_small]:text-sm">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-medium text-primary">
+              {user.name?.slice(0, 1)}
+            </span>
             <div>
               <strong>{user.name}</strong>
               <small>{t(admin ? "admin" : "doctor")}</small>
@@ -182,7 +187,7 @@ function App({ segments = [], admin = false }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="workspace-top">
+        <header className="flex min-h-20 flex-wrap items-center justify-between gap-3 border-b bg-background p-4 sm:px-8 [&>div]:flex [&>div]:items-center [&>div]:gap-3 [&_p]:text-sm [&_p]:text-muted-foreground [&_strong]:text-sm [&_strong]:font-medium">
           <div>
             <ShieldCheck size={18} color="#789166" />
             <div>
@@ -193,7 +198,7 @@ function App({ segments = [], admin = false }) {
           <div>
             <LanguagePicker />
             <button
-              className="sidebar-link"
+              className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary aria-[current=page]:bg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-primary md:flex-row md:justify-start md:gap-3 md:px-4"
               onClick={logout}
               aria-label={t("logout")}
               title={t("logout")}
@@ -202,10 +207,18 @@ function App({ segments = [], admin = false }) {
             </button>
           </div>
         </header>
-        {isDemo() && <div className="demo-banner">{t("demoMode")}</div>}
-        <main className="workspace-body">
+        {isDemo() && (
+          <div className="border-b border-primary/15 bg-secondary px-5 py-3 text-center text-sm text-primary">
+            {t("demoMode")}
+          </div>
+        )}
+        <main className="mx-auto max-w-[1600px] p-4 pb-28 sm:p-8 md:pb-12">
           {error && <ErrorBox error={error} />}{" "}
-          {user.readOnly && <div className="notice">{t("readonly")}</div>}
+          {user.readOnly && (
+            <div className="my-4 flex items-start gap-3 rounded-xl border border-primary/15 bg-secondary/60 p-4 text-sm leading-relaxed text-primary [&_svg]:mt-0.5 [&_svg]:shrink-0">
+              {t("readonly")}
+            </div>
+          )}
           {section === "settings" ? (
             <SettingsPage />
           ) : admin ? (

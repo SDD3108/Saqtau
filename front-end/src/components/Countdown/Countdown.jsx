@@ -1,5 +1,6 @@
 "use client";
-import { ArrowUpRight, ArrowRight, Smartphone } from "lucide-react";
+import { Smartphone } from "lucide-react";
+import { Button } from "@/src/ui/button";
 import { useSiteStore } from "@/src/store/DemoStore/demoStore";
 import useCountdown, { launchAt } from "@/src/hooks/useCountdown";
 export default function Countdown({ c }) {
@@ -15,29 +16,33 @@ export default function Countdown({ c }) {
           diff % 60,
         ].map((v) => String(v).padStart(2, "0"));
   return (
-    <section className="launch" aria-label={c.launch}>
-      <div className="launch-heading">
-        <p className="eyebrow">
-          <span className="status-dot" />
+    <section
+      className="mx-auto my-12 max-w-6xl rounded-3xl border bg-card p-6 sm:p-10"
+      aria-label={c.launch}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
+        <p className="text-sm font-medium uppercase tracking-widest text-primary">
+          <span className="hidden" />
           {c.launch}
         </p>
-        <p>
-          {c.launchDate} <ArrowUpRight size={16} />
-        </p>
+        <p>{c.launchDate}</p>
       </div>
       {diff === 0 ? (
-        <div className="launched">
+        <div className="py-10 [&_h2]:mb-3 [&_h2]:text-3xl">
           <h2>{c.released}</h2>
           <p>{c.releasedSub}</p>
         </div>
       ) : (
-        <div className="countdown">
+        <div className="my-10 grid grid-cols-4 gap-3">
           {values.map((n, i) => (
-            <div className="count-unit" key={i}>
-              <span className="count-number" aria-label={n}>
+            <div className="grid gap-3 text-center" key={i}>
+              <span
+                className="text-3xl font-medium tracking-tight tabular-nums sm:text-6xl"
+                aria-label={n}
+              >
                 {Array.from(n).map((digit, index) => (
                   <span
-                    className="count-digit"
+                    className="inline-block"
                     aria-hidden="true"
                     key={`${index}-${digit}`}
                   >
@@ -45,19 +50,20 @@ export default function Countdown({ c }) {
                   </span>
                 ))}
               </span>
-              <span className="count-label">{c.units[i]}</span>
+              <span className="text-sm text-muted-foreground">
+                {c.units[i]}
+              </span>
             </div>
           ))}
         </div>
       )}
-      <div className="launch-bottom">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t pt-6 [&>span]:flex [&>span]:items-center [&>span]:gap-2">
         <span>
           <Smartphone size={16} /> iOS & Android
         </span>
-        <button onClick={() => useSiteStore.getState().setDemoOpen(true)}>
+        <Button onClick={() => useSiteStore.getState().setDemoOpen(true)}>
           {c.launchCta}
-          <ArrowRight size={17} />
-        </button>
+        </Button>
       </div>
     </section>
   );

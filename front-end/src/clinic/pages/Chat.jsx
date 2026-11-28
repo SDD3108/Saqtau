@@ -1,4 +1,7 @@
 "use client";
+import { Card } from "@/src/ui/card";
+import { NativeSelect } from "@/src/ui/native-select";
+import { Textarea } from "@/src/ui/textarea";
 import { useEffect, useRef, useState } from "react";
 import { Send, Paperclip, Pin } from "lucide-react";
 import { useLocale } from "@/src/common/locale/LocaleProvider";
@@ -70,22 +73,24 @@ export default function Chat({ id, patient, editable }) {
     }
   }
   return (
-    <div className="panel">
-      <div className="panel-heading">
+    <Card className="mb-6 min-w-0 overflow-hidden rounded-2xl border bg-card text-card-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b p-4 sm:p-6 [&_h2]:text-lg [&_h2]:font-semibold [&_p]:mt-1 [&_p]:text-sm [&_p]:text-muted-foreground">
         <h2>{t("chat")}</h2>
-        <small className="muted">{patient.name}</small>
+        <small className="text-sm text-muted-foreground">{patient.name}</small>
       </div>
       {pinned && (
-        <div className="pinned">
+        <div className="border-b bg-secondary p-4 text-sm sm:px-6 [&_strong]:mb-1 [&_strong]:block [&_p]:break-words">
           <strong>
-            <Pin size={12} style={{ display: "inline" }} />{" "}
-            {t("latestRecommendation")}
+            <Pin size={12} className="inline" /> {t("latestRecommendation")}
           </strong>
           {pinned.text}
         </div>
       )}
       {r.error && <ErrorBox error={r.error} onRetry={r.reload} />}
-      <div className="chat-thread" ref={thread}>
+      <div
+        className="flex h-[min(55dvh,480px)] min-h-64 flex-col gap-5 overflow-y-auto bg-muted/50 p-4 sm:p-6"
+        ref={thread}
+      >
         {r.loading && !r.data ? (
           <Loading />
         ) : !items.length ? (
@@ -93,17 +98,18 @@ export default function Chat({ id, patient, editable }) {
         ) : (
           items.map((m) => (
             <article
-              className={`chat-message ${m.sender === "doctor" ? "mine" : ""}`}
+              className={`group max-w-[90%] self-start sm:max-w-[76%] [&>small]:mt-2 [&>small]:block [&>small]:text-sm [&>small]:text-muted-foreground ${m.sender === "doctor" ? "!self-end" : ""}`}
               key={m.id}
+              data-mine={m.sender === "doctor"}
             >
-              <div className="chat-bubble">
+              <div className="break-words whitespace-pre-wrap rounded-2xl rounded-bl-none border bg-card px-4 py-3 text-base group-data-[mine=true]:rounded-bl-2xl group-data-[mine=true]:rounded-br-none group-data-[mine=true]:bg-secondary">
                 {m.text}
                 {m.scan && (
-                  <div className="notice">
+                  <div className="my-4 flex items-start gap-3 rounded-xl border border-primary/15 bg-secondary/60 p-4 text-sm leading-relaxed text-primary [&_svg]:mt-0.5 [&_svg]:shrink-0">
                     {fmt(m.scan.takenAt)} · {m.scan.bpm} BPM
                   </div>
                 )}
-                <div className="button-row">
+                <div className="flex flex-wrap items-center gap-3">
                   <FileLinks files={m.files} />
                 </div>
               </div>
@@ -121,7 +127,10 @@ export default function Chat({ id, patient, editable }) {
                 {editable &&
                   m.sender === "doctor" &&
                   now - new Date(m.createdAt) < 300000 && (
-                    <button className="text-link" onClick={() => setEdit(m)}>
+                    <button
+                      className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                      onClick={() => setEdit(m)}
+                    >
                       {t("edit")}
                     </button>
                   )}
@@ -131,15 +140,18 @@ export default function Chat({ id, patient, editable }) {
         )}
       </div>
       {editable ? (
-        <form className="chat-compose" onSubmit={send}>
-          <fieldset disabled={busy} className="form-stack">
-            <textarea
+        <form className="grid gap-3 border-t p-4 sm:p-6" onSubmit={send}>
+          <fieldset
+            disabled={busy}
+            className="grid gap-5 [&>fieldset]:grid [&>fieldset]:min-w-0 [&>fieldset]:gap-5"
+          >
+            <Textarea
               name="text"
               maxLength={8000}
               placeholder={t("message")}
               aria-label={t("message")}
             />
-            <div className="form-grid">
+            <div className="grid gap-4 sm:grid-cols-2">
               <Field
                 label={`${t("files")} · JPG, PNG, PDF · 10 MB`}
                 type="file"
@@ -148,7 +160,7 @@ export default function Chat({ id, patient, editable }) {
                 accept="image/jpeg,image/png,application/pdf"
               />
               <Field label={t("attachScan")}>
-                <select name="scanId">
+                <NativeSelect name="scanId">
                   <option value="">{t("none")}</option>
                   {scans.data?.items.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -160,14 +172,11 @@ export default function Chat({ id, patient, editable }) {
                       · {s.bpm} BPM
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </Field>
             </div>
-            <div
-              className="button-row"
-              style={{ justifyContent: "space-between" }}
-            >
-              <label className="check-field">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground [&_input]:mt-1 [&_input]:size-4 [&_input]:shrink-0 [&_input]:accent-primary">
                 <input type="checkbox" name="recommendation" />
                 <span>{t("recommendation")}</span>
               </label>
@@ -180,7 +189,7 @@ export default function Chat({ id, patient, editable }) {
           {error && <ErrorBox error={error} />}
         </form>
       ) : (
-        <div className="panel-body">
+        <div className="p-4 sm:p-6">
           <Notice>{t("readonly")}</Notice>
         </div>
       )}
@@ -197,7 +206,7 @@ export default function Chat({ id, patient, editable }) {
           }}
         >
           <Field label={t("message")}>
-            <textarea
+            <Textarea
               name="text"
               required
               maxLength={8000}
@@ -206,6 +215,6 @@ export default function Chat({ id, patient, editable }) {
           </Field>
         </ActionForm>
       )}
-    </div>
+    </Card>
   );
 }

@@ -1,4 +1,7 @@
 "use client";
+import { Card } from "@/src/ui/card";
+import { NativeSelect } from "@/src/ui/native-select";
+import { Textarea } from "@/src/ui/textarea";
 import { useState } from "react";
 import { Plus, Paperclip, X } from "lucide-react";
 import { useLocale } from "@/src/common/locale/LocaleProvider";
@@ -23,7 +26,7 @@ export function FileLinks({ files = [] }) {
       {files.map((f) => (
         <button
           type="button"
-          className="text-link"
+          className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
           key={f.id}
           onClick={async () => {
             try {
@@ -97,16 +100,16 @@ function RecordForm({ id, record, onClose, onSaved }) {
       onSubmit={save}
       onClose={onClose}
     >
-      <div className="form-grid">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t("type")}>
-          <select
+          <NativeSelect
             value={type}
             disabled={!!record}
             onChange={(e) => setType(e.target.value)}
           >
             <option value="visit">{t("visit")}</option>
             <option value="analysis">{t("analysis")}</option>
-          </select>
+          </NativeSelect>
         </Field>
         <Field
           label={t("date")}
@@ -119,13 +122,13 @@ function RecordForm({ id, record, onClose, onSaved }) {
       {type === "visit" ? (
         <>
           <Field label={t("complaints")}>
-            <textarea
+            <Textarea
               name="complaints"
               maxLength={8000}
               defaultValue={record?.complaints || ""}
             />
           </Field>
-          <div className="form-grid">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field
               label={t("pressure")}
               name="pressure"
@@ -143,7 +146,7 @@ function RecordForm({ id, record, onClose, onSaved }) {
             />
           </div>
           <Field label={t("conclusion")}>
-            <textarea
+            <Textarea
               name="conclusion"
               maxLength={8000}
               required
@@ -151,7 +154,7 @@ function RecordForm({ id, record, onClose, onSaved }) {
             />
           </Field>
           <Field label={t("prescription")}>
-            <textarea
+            <Textarea
               name="prescription"
               maxLength={8000}
               defaultValue={record?.prescription || ""}
@@ -173,9 +176,12 @@ function RecordForm({ id, record, onClose, onSaved }) {
             maxLength={200}
             defaultValue={record?.name || ""}
           />
-          <div className="form-stack">
+          <div className="grid gap-5 [&>fieldset]:grid [&>fieldset]:min-w-0 [&>fieldset]:gap-5">
             {rows.map((r, i) => (
-              <div className="lab-row" key={i}>
+              <div
+                className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-end"
+                key={i}
+              >
                 {["name", "value", "unit"].map((k) => (
                   <Field
                     key={k}
@@ -217,7 +223,7 @@ function RecordForm({ id, record, onClose, onSaved }) {
         </>
       )}
       <Field label={t("notes")}>
-        <textarea
+        <Textarea
           name="notes"
           defaultValue={record?.notes || ""}
           maxLength={8000}
@@ -251,8 +257,8 @@ export default function Records({ id, patient, editable }) {
     );
   return (
     <>
-      <div className="panel">
-        <div className="panel-heading">
+      <Card className="mb-6 min-w-0 overflow-hidden rounded-2xl border bg-card text-card-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b p-4 sm:p-6 [&_h2]:text-lg [&_h2]:font-semibold [&_p]:mt-1 [&_p]:text-sm [&_p]:text-muted-foreground">
           <div>
             <h2>{t("records")}</h2>
             <p>{t("recordsPrivate")}</p>
@@ -270,7 +276,10 @@ export default function Records({ id, patient, editable }) {
           <Empty title={t("noRecords")} />
         ) : (
           records.map((row) => (
-            <article className="record-card" key={row.id}>
+            <article
+              className="border-b p-4 last:border-0 sm:p-6 [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-3 [&_h3]:font-medium [&_dl]:grid [&_dl]:grid-cols-[100px_minmax(0,1fr)] [&_dl]:gap-3 [&_dl]:text-sm [&_dt]:text-muted-foreground [&_dd]:whitespace-pre-wrap [&_dd]:break-words [&_footer]:mt-5 [&_footer]:flex [&_footer]:flex-wrap [&_footer]:items-center [&_footer]:gap-3 [&_footer]:text-sm [&_footer]:text-muted-foreground"
+              key={row.id}
+            >
               <header>
                 <h3>
                   {row.type === "analysis" && row.name ? row.name : t(row.type)}{" "}
@@ -318,7 +327,7 @@ export default function Records({ id, patient, editable }) {
                   {row.notes}
                 </p>
               )}
-              <div className="button-row">
+              <div className="flex flex-wrap items-center gap-3">
                 <FileLinks files={row.files} />
               </div>
               <footer>
@@ -332,15 +341,21 @@ export default function Records({ id, patient, editable }) {
                 </span>
                 {editable && !row.erroneous && (
                   <>
-                    <button className="text-link" onClick={() => setEdit(row)}>
+                    <button
+                      className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                      onClick={() => setEdit(row)}
+                    >
                       {t("edit")}
                     </button>
-                    <button className="text-link" onClick={() => setMark(row)}>
+                    <button
+                      className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                      onClick={() => setMark(row)}
+                    >
                       {t("markError")}
                     </button>
                     {row.prescription && (
                       <button
-                        className="text-link"
+                        className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                         onClick={() => setMedicine(row)}
                       >
                         {t("addMedicine")}
@@ -352,7 +367,7 @@ export default function Records({ id, patient, editable }) {
             </article>
           ))
         )}
-      </div>
+      </Card>
       {Object.entries(groups)
         .filter(([, v]) => v.length >= 2)
         .map(([name, values]) => {
@@ -360,13 +375,16 @@ export default function Records({ id, patient, editable }) {
             min = Math.min(...sorted.map((v) => v.value)),
             max = Math.max(...sorted.map((v) => v.value));
           return (
-            <div className="panel panel-body" key={name}>
+            <Card
+              className="mb-6 min-w-0 overflow-hidden rounded-2xl border bg-card text-card-foreground p-4 sm:p-6"
+              key={name}
+            >
               <h3 style={{ fontSize: 17 }}>
                 {t("labTrend")} · {name}
               </h3>
               <svg
                 viewBox="0 0 600 100"
-                className="chart"
+                className="block h-auto w-full"
                 role="img"
                 aria-label={name}
               >
@@ -397,14 +415,14 @@ export default function Records({ id, patient, editable }) {
                       x={20 + (i * 560) / (sorted.length - 1)}
                       y="97"
                       textAnchor="middle"
-                      className="chart-label"
+                      className="fill-muted-foreground text-[14px]"
                     >
                       {fmt(v.date)}: {v.value}
                     </text>
                   </g>
                 ))}
               </svg>
-            </div>
+            </Card>
           );
         })}
       {edit && (
@@ -429,7 +447,7 @@ export default function Records({ id, patient, editable }) {
           }}
         >
           <Field label={t("notes")}>
-            <textarea name="reason" required minLength={3} maxLength={1000} />
+            <Textarea name="reason" required minLength={3} maxLength={1000} />
           </Field>
         </ActionForm>
       )}

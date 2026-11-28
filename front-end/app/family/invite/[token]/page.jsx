@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
-import styles from "./invite.module.css";
+import { Button } from "@/src/ui/button";
+import { Card } from "@/src/ui/card";
 
 export const metadata = {
   title: "Family · Saqtau AI",
@@ -43,35 +44,36 @@ export default async function Invite({ params }) {
       .find((v) => Object.hasOwn(words, v)) || "ru";
   const [title, body, open, install, hint] = words[lang];
   return (
-    <main className={styles.page} lang={lang}>
-      <article className={styles.card}>
-        <div className={styles.brand}>
+    <main
+      className="grid min-h-dvh place-items-center bg-muted px-5 py-12"
+      lang={lang}
+    >
+      <Card className="grid w-full max-w-lg gap-5 p-6 sm:p-10 [&_h1]:text-3xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_p]:leading-relaxed [&_p]:text-muted-foreground">
+        <div className="mb-4 flex items-center gap-3 text-2xl font-semibold">
           <Image alt="" src="/logo.svg" width={45} height={45} /> Saqtau AI
         </div>
         <h1>{title}</h1>
         <p>{body}</p>
-        <a
-          className={styles.primary}
-          href={`saqtau://family/invite/${encodeURIComponent(token)}`}
-        >
-          {open}
-        </a>
-        <a
-          className={styles.secondary}
-          href="https://testflight.apple.com/join/K8VsqZzU"
-          rel="noreferrer"
-        >
-          {install}
-        </a>
-        <a
-          className={styles.secondary}
-          href="https://play.google.com/store/apps/details?id=com.sd3108.SaqtauAI"
-          rel="noreferrer"
-        >
-          Google Play · Android
-        </a>
-        <p className={styles.hint}>{hint}</p>
-      </article>
+        <Button asChild>
+          <a href={`saqtau://family/invite/${encodeURIComponent(token)}`}>
+            {open}
+          </a>
+        </Button>
+        <Button asChild variant="outline">
+          <a href="https://testflight.apple.com/join/K8VsqZzU" rel="noreferrer">
+            {install}
+          </a>
+        </Button>
+        <Button asChild variant="outline">
+          <a
+            href="https://play.google.com/store/apps/details?id=com.sd3108.SaqtauAI"
+            rel="noreferrer"
+          >
+            Google Play · Android
+          </a>
+        </Button>
+        <p className="text-sm">{hint}</p>
+      </Card>
     </main>
   );
 }

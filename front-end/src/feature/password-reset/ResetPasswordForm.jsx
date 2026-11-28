@@ -2,8 +2,10 @@
 import Link from "next/link";
 import Image from "next/image";
 
+import { Button } from "@/src/ui/button";
+import { Input } from "@/src/ui/input";
 import { useRef, useState } from "react";
-import {Check,Eye,EyeOff,LockKeyhole,ArrowUpRight,ShieldCheck} from "lucide-react";
+import { Check, Eye, EyeOff, LockKeyhole, ShieldCheck } from "lucide-react";
 import { copy, languages } from "./copy";
 import { isResetToken, validatePassword } from "./validation";
 
@@ -97,8 +99,9 @@ export default function ResetPasswordForm({ token, initialLanguage = "ru" }) {
           aria-label={t.language}
         >
           {Object.entries(languages).map(([code, name]) => (
-            <button
-              className="rounded-[10px] border-0 bg-transparent px-2.5 py-[7px] text-xs font-semibold text-[#68746d] aria-pressed:bg-[#e7ede4] aria-pressed:text-[#284f42] max-[480px]:px-2 max-[480px]:py-1.5"
+            <Button
+              variant="ghost"
+              className="rounded-[10px] border-0 bg-transparent px-2.5 py-[7px] text-sm font-semibold text-[#68746d] aria-pressed:bg-[#e7ede4] aria-pressed:text-[#284f42] max-[480px]:px-2 max-[480px]:py-1.5"
               key={code}
               type="button"
               lang={code}
@@ -107,7 +110,7 @@ export default function ResetPasswordForm({ token, initialLanguage = "ru" }) {
               onClick={() => setLanguage(code)}
             >
               {code.toUpperCase()}
-            </button>
+            </Button>
           ))}
         </nav>
       </header>
@@ -122,7 +125,7 @@ export default function ResetPasswordForm({ token, initialLanguage = "ru" }) {
         >
           {success ? <Check size={28} /> : <LockKeyhole size={27} />}
         </div>
-        <p className="m-0 mb-2 text-xs font-semibold tracking-[0.6px] text-[#284f42]">
+        <p className="m-0 mb-2 text-sm font-semibold tracking-[0.6px] text-[#284f42]">
           {t.eyebrow}
         </p>
         <h1
@@ -132,7 +135,7 @@ export default function ResetPasswordForm({ token, initialLanguage = "ru" }) {
           {success ? t.successTitle : invalid ? t.invalidTitle : t.title}
         </h1>
         <p
-          className="mt-3.5 mb-7 text-[15px] leading-[1.65] text-[#68746d]"
+          className="mt-3.5 mb-7 text-base leading-[1.65] text-[#68746d]"
           role={success ? "status" : undefined}
         >
           {success ? t.successBody : invalid ? t.invalid : t.intro}
@@ -141,18 +144,18 @@ export default function ResetPasswordForm({ token, initialLanguage = "ru" }) {
         {success ? (
           <div>
             <a
-              className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[13px] border-0 bg-[#284f42] px-4 py-3.5 text-center text-[15px] font-bold text-[#ffffff]! no-underline hover:bg-[#173b2e] disabled:cursor-wait! disabled:opacity-[0.65]"
+              className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[13px] border-0 bg-[#284f42] px-4 py-3.5 text-center text-base font-bold text-[#ffffff]! no-underline hover:bg-[#173b2e] disabled:cursor-wait! disabled:opacity-[0.65]"
               href="saqtau:///sign-in"
             >
               {t.open}
             </a>
-            <p className="m-0 mt-4 text-xs leading-[1.6] text-[#68746d]">
+            <p className="m-0 mt-4 text-sm leading-[1.6] text-[#68746d]">
               {t.appHint}
             </p>
           </div>
         ) : invalid ? (
           <a
-            className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[13px] border-0 bg-[#284f42] px-4 py-3.5 text-center text-[15px] font-bold text-[#ffffff]! no-underline hover:bg-[#173b2e] disabled:cursor-wait! disabled:opacity-[0.65]"
+            className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[13px] border-0 bg-[#284f42] px-4 py-3.5 text-center text-base font-bold text-[#ffffff]! no-underline hover:bg-[#173b2e] disabled:cursor-wait! disabled:opacity-[0.65]"
             href="saqtau:///forgot-password"
           >
             {t.open}
@@ -166,7 +169,7 @@ export default function ResetPasswordForm({ token, initialLanguage = "ru" }) {
               >
                 {t.password}
               </label>
-              <input
+              <Input
                 className="block min-h-[52px] w-full rounded-xl border border-[#dce2db] bg-[#fcfcf9] px-3.5 py-3 text-base text-[#222a27] aria-invalid:border-[#a45841] disabled:opacity-60"
                 id="new-password"
                 name="new-password"
@@ -187,7 +190,7 @@ export default function ResetPasswordForm({ token, initialLanguage = "ru" }) {
               />
               <p
                 id="password-hint"
-                className="m-0 mt-2 text-xs leading-[1.6] text-[#68746d]"
+                className="m-0 mt-2 text-sm leading-[1.6] text-[#68746d]"
               >
                 {t.hint}
               </p>
@@ -199,7 +202,7 @@ export default function ResetPasswordForm({ token, initialLanguage = "ru" }) {
               >
                 {t.repeat}
               </label>
-              <input
+              <Input
                 className="block min-h-[52px] w-full rounded-xl border border-[#dce2db] bg-[#fcfcf9] px-3.5 py-3 text-base text-[#222a27] aria-invalid:border-[#a45841] disabled:opacity-60"
                 id="confirm-password"
                 name="confirm-password"
@@ -219,34 +222,35 @@ export default function ResetPasswordForm({ token, initialLanguage = "ru" }) {
                 aria-describedby="reset-error"
               />
             </div>
-            <button
-              className="inline-flex items-center gap-2 self-start border-0 bg-transparent px-0 py-[3px] text-[13px] text-[#68746d]"
+            <Button
+              variant="ghost"
+              className="inline-flex items-center gap-2 self-start border-0 bg-transparent px-0 py-[3px] text-sm text-[#68746d]"
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               aria-pressed={showPassword}
             >
               {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
               {showPassword ? t.hide : t.show}
-            </button>
+            </Button>
             <div id="reset-error" role="alert">
               {error ? (
-                <p className="m-0 rounded-xl border border-[#f1d7cd] bg-[#fff2ed] px-3.5 py-3 text-[13px] leading-[1.6] text-[#a45841]">
+                <p className="m-0 rounded-xl border border-[#f1d7cd] bg-[#fff2ed] px-3.5 py-3 text-sm leading-[1.6] text-[#a45841]">
                   {t[error]}
                 </p>
               ) : null}
             </div>
-            <button
-              className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[13px] border-0 bg-[#284f42] px-4 py-3.5 text-center text-[15px] font-bold text-[#ffffff]! no-underline hover:bg-[#173b2e] disabled:cursor-wait! disabled:opacity-[0.65]"
+            <Button
+              className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[13px] border-0 bg-[#284f42] px-4 py-3.5 text-center text-base font-bold text-[#ffffff]! no-underline hover:bg-[#173b2e] disabled:cursor-wait! disabled:opacity-[0.65]"
               type="submit"
               disabled={busy}
               aria-busy={busy}
             >
               {busy ? t.saving : t.submit}
-            </button>
+            </Button>
           </form>
         )}
         {!success && !invalid ? (
-          <p className="m-0 mt-[22px] flex items-start gap-2 text-xs leading-[1.6] text-[#68746d]">
+          <p className="m-0 mt-[22px] flex items-start gap-2 text-sm leading-[1.6] text-[#68746d]">
             <ShieldCheck
               className="mt-0.5 shrink-0"
               size={17}
@@ -255,12 +259,12 @@ export default function ResetPasswordForm({ token, initialLanguage = "ru" }) {
             {t.footer}
           </p>
         ) : null}
-        <div className="mt-[26px] flex flex-wrap justify-between gap-3 border-t border-[#dce2db] pt-5 text-[13px] [&_a]:text-[#68746d]! [&_a]:no-underline [&_a:hover]:text-[#284f42]! [&_a:hover]:underline!">
+        <div className="mt-[26px] flex flex-wrap justify-between gap-3 border-t border-[#dce2db] pt-5 text-sm [&_a]:text-[#68746d]! [&_a]:no-underline [&_a:hover]:text-[#284f42]! [&_a:hover]:underline!">
           <Link href="/">{t.home}</Link>
           <a href={`/support?lang=${language}`}>{t.support}</a>
         </div>
       </section>
-      <footer className="pt-9 text-center text-xs text-[#68746d]">
+      <footer className="pt-9 text-center text-sm text-[#68746d]">
         Saqtau AI
       </footer>
     </main>

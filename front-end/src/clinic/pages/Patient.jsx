@@ -1,4 +1,6 @@
 "use client";
+import { Card } from "@/src/ui/card";
+import { Textarea } from "@/src/ui/textarea";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -89,7 +91,7 @@ function Guide({ onClose }) {
       description={t("installGuide")}
       onClose={onClose}
     >
-      <div className="form-grid">
+      <div className="grid gap-4 sm:grid-cols-2">
         {codes.map((c) => (
           <div key={c.label}>
             <Image
@@ -99,7 +101,10 @@ function Guide({ onClose }) {
               width={200}
               height={200}
             />
-            <a className="text-link" href={c.url}>
+            <a
+              className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+              href={c.url}
+            >
               {c.label}
             </a>
           </div>
@@ -143,8 +148,11 @@ function Summary({ id, zone, onClose }) {
       description={t("summaryHint")}
       onClose={onClose}
     >
-      <form onSubmit={submit} className="form-stack">
-        <div className="form-grid">
+      <form
+        onSubmit={submit}
+        className="grid gap-5 [&>fieldset]:grid [&>fieldset]:min-w-0 [&>fieldset]:gap-5"
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field
             type="date"
             name="from"
@@ -167,8 +175,8 @@ function Summary({ id, zone, onClose }) {
       {error && <ErrorBox error={error} />}{" "}
       {text && (
         <>
-          <textarea
-            className="summary-text"
+          <Textarea
+            className="min-h-64"
             readOnly
             value={text}
             aria-label={t("copySummary")}
@@ -201,8 +209,8 @@ function Scans({ id, patient, onNewRecord, editable }) {
   );
   return (
     <>
-      <div className="panel">
-        <div className="panel-heading">
+      <Card className="mb-6 min-w-0 overflow-hidden rounded-2xl border bg-card text-card-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b p-4 sm:p-6 [&_h2]:text-lg [&_h2]:font-semibold [&_p]:mt-1 [&_p]:text-sm [&_p]:text-muted-foreground">
           <div>
             <h2>{t("trend")}</h2>
             <p>
@@ -211,7 +219,7 @@ function Scans({ id, patient, onNewRecord, editable }) {
                 : `${t("collecting")}${patient.baselineProgress ? ` ${patient.baselineProgress.count}/5 · ${patient.baselineProgress.days}/3 ${t("days")}` : ""}`}
             </p>
           </div>
-          <div className="button-row">
+          <div className="flex flex-wrap items-center gap-3">
             <input
               aria-label={t("startDate")}
               type="date"
@@ -228,7 +236,7 @@ function Scans({ id, patient, onNewRecord, editable }) {
             />
           </div>
         </div>
-        <div className="panel-body">
+        <div className="p-4 sm:p-6">
           {r.loading ? (
             <Loading />
           ) : r.error ? (
@@ -241,15 +249,15 @@ function Scans({ id, patient, onNewRecord, editable }) {
               timezone={patient.timezone}
             />
           )}
-          <p className="help-inline" style={{ marginTop: 20 }}>
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
             {t("chartNote")}
           </p>
         </div>
-      </div>
-      <div className="panel">
-        <div className="panel-heading">
+      </Card>
+      <Card className="mb-6 min-w-0 overflow-hidden rounded-2xl border bg-card text-card-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b p-4 sm:p-6 [&_h2]:text-lg [&_h2]:font-semibold [&_p]:mt-1 [&_p]:text-sm [&_p]:text-muted-foreground">
           <h2>{t("lastScan")}</h2>
-          <small className="muted">
+          <small className="text-sm text-muted-foreground">
             {t("timezone")}: {patient.timezone}
           </small>
         </div>
@@ -290,9 +298,11 @@ function Scans({ id, patient, onNewRecord, editable }) {
             ))}
           </Table>
         ) : (
-          <div className="empty">{t("noData")}</div>
+          <div className="flex min-h-56 flex-col items-center justify-center gap-4 p-6 text-center text-muted-foreground [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-foreground [&_p]:max-w-sm [&_p]:text-sm">
+            {t("noData")}
+          </div>
         )}
-      </div>
+      </Card>
     </>
   );
 }
@@ -317,15 +327,15 @@ export default function Patient({ id, user }) {
   }
   return (
     <>
-      <div className="breadcrumb">
+      <div className="mb-5 flex flex-wrap gap-2 text-sm text-muted-foreground">
         <Link href="/doctor/patients">{t("patients")}</Link>
         <span>/</span>
         <span>{p.number}</span>
       </div>
-      <div className="page-heading">
+      <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-center [&_h1]:text-3xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_p]:mt-2 [&_p]:text-sm [&_p]:text-muted-foreground">
         <div>
-          <div className="patient-heading">
-            <span className="avatar">
+          <div className="flex items-center gap-4">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-medium text-primary">
               {p.name
                 .split(" ")
                 .map((n) => n[0])
@@ -340,7 +350,7 @@ export default function Patient({ id, user }) {
               </p>
             </div>
           </div>
-          <div className="patient-meta">
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <Badge value={p.status} />
             <span>
               {t("until")}: {fmt(p.observationEnd, { year: "numeric" })}
@@ -350,7 +360,7 @@ export default function Patient({ id, user }) {
             </span>
           </div>
         </div>
-        <div className="button-row">
+        <div className="flex flex-wrap items-center gap-3">
           <Btn variant="outline" onClick={() => setAction("summary")}>
             <Copy size={16} />
             {t("copySummary")}
@@ -366,14 +376,14 @@ export default function Patient({ id, user }) {
           )}
         </div>
       </div>
-      <div className="toolbar">
-        <div className="help-inline">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 [&_input]:sm:max-w-sm">
+        <div className="text-sm leading-relaxed text-muted-foreground">
           {t("timezone")}: {p.timezone} · {t("clinic")}: {user.timezone}
         </div>
-        <div className="button-row">
+        <div className="flex flex-wrap items-center gap-3">
           {profileEditable && (
             <button
-              className="text-link"
+              className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
               onClick={() => setAction("editPatient")}
             >
               {t("edit")} · {t("profile")}
@@ -381,11 +391,14 @@ export default function Patient({ id, user }) {
           )}
           {editable && (
             <>
-              <button className="text-link" onClick={() => setAction("extend")}>
+              <button
+                className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                onClick={() => setAction("extend")}
+              >
                 {t("extend")}
               </button>
               <button
-                className="text-link"
+                className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                 onClick={() => setAction("complete")}
               >
                 {t("complete")}
@@ -393,16 +406,25 @@ export default function Patient({ id, user }) {
             </>
           )}
           {p.permissions?.canResume && !user.readOnly && (
-            <button className="text-link" onClick={() => setAction("resume")}>
+            <button
+              className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+              onClick={() => setAction("resume")}
+            >
               {t("resume")}
             </button>
           )}
           {p.permissions?.canInvite && !user.readOnly && (
-            <button className="text-link" onClick={() => setAction("invite")}>
+            <button
+              className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+              onClick={() => setAction("invite")}
+            >
               {t(p.status === "disconnected" ? "reinvite" : "resend")}
             </button>
           )}
-          <button className="text-link" onClick={() => setAction("guide")}>
+          <button
+            className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+            onClick={() => setAction("guide")}
+          >
             {t("printGuide")}
           </button>
         </div>
@@ -415,7 +437,7 @@ export default function Patient({ id, user }) {
         <Notice>{t("notificationOff")}</Notice>
       )}
       {p.request && (
-        <div className="notice">
+        <div className="my-4 flex items-start gap-3 rounded-xl border border-primary/15 bg-secondary/60 p-4 text-sm leading-relaxed text-primary [&_svg]:mt-0.5 [&_svg]:shrink-0">
           <span>
             {t("scanRequest")}: <Badge value={p.request.status} />
             {p.request.expiresAt && (
@@ -432,7 +454,7 @@ export default function Patient({ id, user }) {
           </span>
           {openRequest && editable && (
             <button
-              className="text-link"
+              className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
               onClick={() => setAction("cancelScan")}
             >
               {t("cancelRequest")}
@@ -440,7 +462,11 @@ export default function Patient({ id, user }) {
           )}
         </div>
       )}
-      <div className="detail-tabs" role="tablist" aria-label={t("patients")}>
+      <div
+        className="my-6 flex max-w-full gap-1 overflow-x-auto border-b pb-2 [&_button]:min-h-11 [&_button]:shrink-0 [&_button]:rounded-lg [&_button]:px-4 [&_button]:text-sm [&_button]:text-muted-foreground [&_button[aria-selected=true]]:bg-secondary [&_button[aria-selected=true]]:text-primary"
+        role="tablist"
+        aria-label={t("patients")}
+      >
         {["scans", "records", "treatment", "chat"].map((x) => (
           <button
             key={x}
@@ -499,7 +525,7 @@ export default function Patient({ id, user }) {
             required
           />
           {action === "extend" && (
-            <label className="check-field">
+            <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground [&_input]:mt-1 [&_input]:size-4 [&_input]:shrink-0 [&_input]:accent-primary">
               <input type="checkbox" name="extendCourses" />
               <span>{t("extendCourses")}</span>
             </label>
@@ -557,7 +583,7 @@ export default function Patient({ id, user }) {
           {action === "requestScan" && !p.notificationsEnabled && (
             <Notice>{t("notificationOff")}</Notice>
           )}
-          <label className="check-field">
+          <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground [&_input]:mt-1 [&_input]:size-4 [&_input]:shrink-0 [&_input]:accent-primary">
             <input type="checkbox" required />
             <span>{t("acknowledge")}</span>
           </label>
