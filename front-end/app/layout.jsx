@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./style/motion.css";
+
 export const metadata = {
   title: "SaqtauAI",
   description:
