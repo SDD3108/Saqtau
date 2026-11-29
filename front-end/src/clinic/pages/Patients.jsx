@@ -82,6 +82,7 @@ export function PatientForm({ onClose, onCreated }) {
               pattern="\+[1-9][0-9]{7,14}"
               required
             />
+            <Field label={t("email")} name="email" type="email" maxLength={254} required />
             <Field label={t("months")}>
               <NativeSelect name="months">
                 {[1, 3, 6].map((n) => (
@@ -325,3 +326,4 @@ export default function Patients({ user }) {
     </>
   );
 }
+

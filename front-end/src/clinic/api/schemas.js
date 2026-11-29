@@ -23,12 +23,14 @@ export const adultDate = dateSchema.refine((v) => {
   return age >= 18 && age < 130;
 });
 export const phoneSchema = z.string().regex(/^\+[1-9]\d{7,14}$/);
+export const emailSchema = z.string().trim().email().max(254);
 export const patientSchema = z.object({
   name: text,
   number: text,
   birthDate: adultDate,
   sex: z.enum(["male", "female", "unspecified"]),
   phone: phoneSchema,
+  email: emailSchema,
   months: z.coerce.number().refine((v) => [1, 3, 6].includes(v)),
 });
 export const medicationSchema = z
@@ -54,3 +56,4 @@ export function validate(schema, data) {
 export function formObject(form) {
   return Object.fromEntries(form.entries());
 }
+

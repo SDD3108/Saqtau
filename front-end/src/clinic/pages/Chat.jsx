@@ -30,7 +30,22 @@ export default function Chat({ id, patient, editable }) {
     [error, setError] = useState(null),
     [edit, setEdit] = useState(null);
   const thread = useRef(null);
-  const items = r.data?.items || [];
+  const [older, setOlder] = useState([]);
+  const [olderPage, setOlderPage] = useState(1);
+  const [loadingOlder, setLoadingOlder] = useState(false);
+  useEffect(() => { setOlder([]); setOlderPage(1); }, [id]);
+  const items = [...new Map([...older, ...(r.data?.items || [])].map(m => [m.id, m])).values()]
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+  async function loadOlder() {
+    if (loadingOlder) return;
+    setLoadingOlder(true);
+    try {
+      const result = await call("messages", { params: { id }, query: { page: olderPage + 1 } });
+      setOlder(current => [...current, ...result.items]);
+      setOlderPage(current => current + 1);
+    } catch (e) { setError(e); }
+    finally { setLoadingOlder(false); }
+  }
   const lastId = items.at(-1)?.id;
   useEffect(() => {
     if (!lastId) return;
@@ -91,6 +106,7 @@ export default function Chat({ id, patient, editable }) {
         className="flex h-[min(55dvh,480px)] min-h-64 flex-col gap-5 overflow-y-auto bg-muted/50 p-4 sm:p-6"
         ref={thread}
       >
+        {items.length < (r.data?.total || 0) && <Btn variant="outline" disabled={loadingOlder} onClick={loadOlder}>{t("loadOlderMessages")}</Btn>}
         {r.loading && !r.data ? (
           <Loading />
         ) : !items.length ? (
@@ -218,3 +234,4 @@ export default function Chat({ id, patient, editable }) {
     </Card>
   );
 }
+

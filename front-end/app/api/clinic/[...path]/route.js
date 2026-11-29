@@ -82,7 +82,7 @@ async function proxy(request, { params }) {
   upstream.pathname = upstream.pathname.replace(/\/$/, "") + "/" + route;
   upstream.search = new URL(request.url).search;
   const headers = new Headers({ Accept: "application/json" });
-  for (const key of ["content-type", "x-csrftoken", "origin"]) {
+  for (const key of ["content-type", "x-csrftoken", "origin", "user-agent"]) {
     const v = request.headers.get(key);
     if (v) headers.set(key, v);
   }
@@ -131,3 +131,4 @@ async function proxy(request, { params }) {
   }
 }
 export { proxy as GET, proxy as POST, proxy as PATCH, proxy as DELETE };
+

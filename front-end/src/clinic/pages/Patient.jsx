@@ -8,7 +8,7 @@ import { Plus, ScanFace, Copy, Printer, ArrowLeft } from "lucide-react";
 import { useLocale } from "@/src/common/locale/LocaleProvider";
 import { useResource } from "../state/hooks";
 import { call } from "../api/client";
-import { adultDate, phoneSchema, validate } from "../api/schemas";
+import { adultDate, phoneSchema, emailSchema, validate } from "../api/schemas";
 import {
   Btn,
   Field,
@@ -540,7 +540,8 @@ export default function Patient({ id, user }) {
             const phone = f.get("phone");
             validate(phoneSchema, phone);
             const birthDate = validate(adultDate, f.get("birthDate"));
-            await mutate("editPatient", { phone, birthDate });
+            const email = validate(emailSchema, f.get("email"));
+            await mutate("editPatient", { phone, birthDate, email });
           }}
         >
           <Field
@@ -550,6 +551,7 @@ export default function Patient({ id, user }) {
             defaultValue={p.phone}
             required
           />
+          <Field name="email" type="email" label={t("email")} defaultValue={p.email || ""} maxLength={254} required />
           <Field
             type="date"
             name="birthDate"
@@ -592,3 +594,4 @@ export default function Patient({ id, user }) {
     </>
   );
 }
+

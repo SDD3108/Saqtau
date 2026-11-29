@@ -23,6 +23,7 @@ export const messages = {
     "Sign in with your invited clinic account.",
     "Клиника шақырған аккаунтпен кіріңіз.",
   ],
+  loadOlderMessages: ["Предыдущие сообщения", "Earlier messages", "Алдыңғы хабарламалар"],
   email: ["Электронная почта", "Email address", "Электрондық пошта"],
   password: ["Пароль", "Password", "Құпиясөз"],
   continue: ["Продолжить", "Continue", "Жалғастыру"],
@@ -161,9 +162,9 @@ export const messages = {
     "Бақылау мерзімі, ай",
   ],
   adultOnly: [
-    "Только пациенты 18+. SMS-приглашение отправляется сервером.",
-    "Patients aged 18+ only. The server sends the SMS invitation.",
-    "Тек 18 жастан асқан пациенттер. SMS шақыруды сервер жібереді.",
+    "Только пациенты 18+. email-приглашение отправляется сервером.",
+    "Patients aged 18+ only. The server sends the email invitation.",
+    "Тек 18 жастан асқан пациенттер. email шақыруды сервер жібереді.",
   ],
   lastScan: ["Последний скан", "Last check-in", "Соңғы өлшеу"],
   scanRequest: ["Запрос скана", "Scan request", "Өлшеу сұрауы"],
@@ -523,14 +524,14 @@ Object.assign(messages, {
   previous: ["Назад", "Previous", "Алдыңғы"],
   total: ["Всего", "Total", "Барлығы"],
   requestHint: [
-    "Один активный запрос. В тихие часы 22:00–07:00 уведомление будет отложено. Срок ответа — 24 часа после отправки уведомления.",
-    "One open request at a time. Notifications are deferred during quiet hours, 22:00–07:00. The response window is 24 hours after delivery.",
-    "Бір белсенді сұрау. 22:00–07:00 тыныштық уақытында хабарландыру кейінге қалады. Жауап мерзімі — хабарландырудан кейін 24 сағат.",
+    "Один активный запрос. В тихие часы 22:00–07:00 уведомление будет отложено. Срок запроса — 24 часа с момента создания.",
+    "One open request at a time. Notifications are deferred during quiet hours, 22:00–07:00. Requests expire 24 hours after creation.",
+    "Бір белсенді сұрау. 22:00–07:00 тыныштық уақытында хабарландыру кейінге қалады. Сұрау жасалғаннан кейін 24 сағат жарамды.",
   ],
   inviteHint: [
-    "Не более 3 SMS в день. Повторное подключение требует согласия пациента.",
-    "Maximum 3 SMS per day. Reconnection requires patient consent.",
-    "Күніне ең көбі 3 SMS. Қайта қосылуға пациенттің келісімі қажет.",
+    "Не более 3 email в день. Повторное подключение требует согласия пациента.",
+    "Maximum 3 email per day. Reconnection requires patient consent.",
+    "Күніне ең көбі 3 email. Қайта қосылуға пациенттің келісімі қажет.",
   ],
   printGuide: [
     "Распечатать инструкцию",
@@ -538,9 +539,9 @@ Object.assign(messages, {
     "Орнату нұсқаулығын басып шығару",
   ],
   installGuide: [
-    "Установите SaqtauAI. Войдите с номером из SMS клиники и подтвердите согласие на наблюдение.",
-    "Install SaqtauAI. Sign in with the number invited by your clinic and consent to observation.",
-    "SaqtauAI орнатыңыз. Клиника шақырған нөмірмен кіріп, бақылауға келісім беріңіз.",
+    "Установите SaqtauAI. Войдите с почтой, на которую пришло приглашение клиники и подтвердите согласие на наблюдение.",
+    "Install SaqtauAI. Sign in with the email address invited by your clinic and consent to observation.",
+    "SaqtauAI орнатыңыз. Клиника шақырған электрондық поштамен кіріп, бақылауға келісім беріңіз.",
   ],
   observation: ["Наблюдение", "Observation", "Бақылау"],
   summaryHint: [
@@ -676,9 +677,9 @@ Object.assign(messages, {
     "Қызмет уақытша қолжетімсіз. Кейінірек қайталаңыз.",
   ],
   adultOnly: [
-    "Только пациенты 18+. После добавления пациент получит SMS-приглашение.",
-    "Patients aged 18+ only. The patient will receive an SMS invitation.",
-    "Тек 18 жастан асқан пациенттер. Қосылғаннан кейін пациент SMS шақыру алады.",
+    "Только пациенты 18+. После добавления пациент получит email-приглашение.",
+    "Patients aged 18+ only. The patient will receive an email invitation.",
+    "Тек 18 жастан асқан пациенттер. Қосылғаннан кейін пациент email шақыру алады.",
   ],
   summaryHint: [
     "Сводка за выбранный период. Экспорт текста фиксируется в журнале действий.",
@@ -691,3 +692,4 @@ Object.assign(messages, {
     "Кіру кезінде туған күні сәйкес келмеді. Пациенттің телефоны мен туған күнін тексеріңіз.",
   ],
 });
+
