@@ -30,55 +30,27 @@ export default function HeroSection({ c }) {
             <ArrowRight size={17} />
           </a>
         </div>
+        <div className="audience-links">
+          <a href="#app">
+            SaqtauAI <small>Check-in · 20 sec</small>
+          </a>
+          <a href="#saqtau-dr">
+            Saqtau Dr. <small>Clinic workspace</small>
+          </a>
+        </div>
         <p className="hero-micro">
           <ShieldCheck size={16} />
           {c.micro}
         </p>
       </div>
-      <div className="hero-visual">
-        <SignalField />
-        <div className="orbit orbit-one" />
-        <div className="orbit orbit-two" />
-        <span className="visual-cross cross-one">+</span>
-        <span className="visual-cross cross-two">+</span>
-        <div className="signal-label">
-          <span className="status-dot" /> rPPG · CONTACTLESS
-        </div>
+      <div className="new-hero-visual">
         <Image
-          unoptimized
-          className="hero-phone back-phone"
-          src="/screens/home.webp"
-          alt={c.galleryItems[1]}
-          width={620}
-          height={1265}
-          fetchPriority="high"
+          src="/showcase/hero.webp"
+          alt="SaqtauAI · Saqtau Dr"
+          width={630}
+          height={660}
+          priority
         />
-        <Image
-          unoptimized
-          className="hero-phone front-phone"
-          src="/screens/scan.webp"
-          alt={c.galleryItems[2]}
-          width={620}
-          height={1264}
-          fetchPriority="high"
-        />
-        <div className="signal-chip">
-          <div className="signal-icon">
-            <Activity size={20} />
-          </div>
-          <div>
-            <strong>{c.scan}</strong>
-            <span>{c.scanSub}</span>
-          </div>
-          <span className="signal-bars">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        </div>
-        <span className="visual-caption">SAQTAU AI / YOUR DAILY CHECK-IN</span>
       </div>
       <div className="hero-baseline">
         <span>PREVENTIVE CARE, REIMAGINED.</span>

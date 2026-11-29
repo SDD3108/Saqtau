@@ -1,6 +1,6 @@
 export const copy = {
   ru: {
-    nav: ["Технология", "Приложение", "Развитие", "Команда","Поддержка"],
+    nav: ["Технология", "Приложение", "Развитие", "Команда", "Поддержка"],
     demo: "Запросить демо",
     eyebrow: "HEALTHTECH · СОЗДАНО В АСТАНЕ",
     hero: ["Ближе к себе.", "Ближе к здоровью."],
@@ -193,7 +193,7 @@ export const copy = {
     ],
   },
   en: {
-    nav: ["Technology", "The app", "Our progress", "Team","Support"],
+    nav: ["Technology", "The app", "Our progress", "Team", "Support"],
     demo: "Request a demo",
     eyebrow: "HEALTHTECH · BUILT IN ASTANA",
     hero: ["Closer to yourself.", "Closer to wellbeing."],
@@ -377,7 +377,7 @@ export const copy = {
     ],
   },
   kk: {
-    nav: ["Технология", "Қосымша", "Даму", "Команда","Қолдау"],
+    nav: ["Технология", "Қосымша", "Даму", "Команда", "Қолдау"],
     demo: "Демо сұрату",
     eyebrow: "HEALTHTECH · АСТАНАДА ЖАСАЛҒАН",
     hero: ["Өзіңізге жақын.", "Саулыққа жақын."],
@@ -569,7 +569,7 @@ export const pilots = [
   ["Toronto", "Toronto Cardiac Clinic", "43°39′ N · 79°23′ W"],
   ["Istanbul", "Siyami Ersek", "41°00′ N · 28°58′ E"],
   ["Tashkent", "Hayat Medical & Gatling-Med", "41°18′ N · 69°14′ E"],
-  ["Huizhou", "Huxi Community Health Service Center", "23°06′ N · 114°25′ E"],
+  ["Zhuhai", "Qianshan Community Healthcare Center", "Xiangzhou District"],
   ["Sejong", "Sejong Heart Hospital", "36°28′ N · 127°17′ E"],
 ];
 export const advisors = [
@@ -598,3 +598,7 @@ export const screens = [
   "notifications",
   "settings",
 ];
+
+Object.assign(copy.ru, { hero: ["Ближе к себе.", "Ближе к здоровью."], intro: "Камера смартфона — для ежедневного наблюдения за состоянием организма. А с Saqtau Dr. ваш врач видит показатели между приёмами.", productTitle: "Ваш маленький ежедневный ритуал.", clinicTitle: "Если вас наблюдает врач — это тот же SaqtauAI, только с ним на связи", clinicBody: "Клиника приглашает пациента. После подключения в режиме Clinic доступны лечение, напоминания, чат и запросы врача.", award: "Призовые и награды", places: "Первые, вторые и третьи места на мероприятиях" });
+Object.assign(copy.en, { hero: ["Closer to yourself.", "Closer to wellbeing."], intro: "Your smartphone camera helps you track daily wellbeing. With Saqtau Dr., your doctor can follow your readings between visits.", productTitle: "Your small daily ritual.", clinicTitle: "The same SaqtauAI, connected to your doctor", clinicBody: "Your clinic invites you. Clinic mode brings treatment, reminders, messages and scan requests into the app.", award: "Competition winnings", places: "First, second and third places at events" });
+Object.assign(copy.kk, { hero: ["Өзіңізге жақын.", "Денсаулыққа жақын."], intro: "Смартфон камерасы арқылы күнделікті жағдайыңызды бақылаңыз. Saqtau Dr. дәрігерге қабылдаулар арасындағы көрсеткіштерді көруге көмектеседі.", productTitle: "Күнделікті шағын әдетіңіз.", clinicTitle: "Сол SaqtauAI — енді дәрігеріңізбен байланыста", clinicBody: "Клиника шақырғаннан кейін Clinic режимінде емдеу, еске салулар, чат және дәрігер сұраулары қолжетімді.", award: "Жүлделер", places: "Іс-шаралардағы бірінші, екінші және үшінші орындар" });

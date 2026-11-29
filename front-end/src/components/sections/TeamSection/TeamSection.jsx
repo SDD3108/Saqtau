@@ -18,17 +18,50 @@ export default function TeamSection({ c }) {
       <div className="founders">
         {[
           ["yerkin", "Yerkin Sayanur", c.founder, c.founderBio],
-          ["nikolai", "Tcoi Nikolai", c.cofounder, c.cofounderBio],
+          [
+            null,
+            "Yerkezhan Abil",
+            "Product Manager",
+            "Product strategy · User experience",
+          ],
+          [
+            null,
+            "Satimov Damir",
+            "CTO / Lead Developer",
+            "Middle+ Full Stack Developer · BIL · Web & mobile architecture",
+          ],
+          [
+            null,
+            "Ғалымбек Әлішер",
+            "UX/UI Designer",
+            "AITU College · Figma · UX/UI",
+          ],
+          [null, "Ismatulla Akpar", "COS", "Product quality · Operations"],
+          [
+            null,
+            "Almansur Yersaiyn",
+            "Backend Engineer",
+            "API · Data architecture · Server infrastructure",
+          ],
         ].map(([photo, name, role, bio]) => (
           <article key={name}>
-            <Image
-              unoptimized
-              src={`/${photo}.png`}
-              alt={name}
-              width={350}
-              height={350}
-              loading="lazy"
-            />
+            {photo ? (
+              <Image
+                unoptimized
+                src={`/${photo}.png`}
+                alt={name}
+                width={350}
+                height={350}
+                loading="lazy"
+              />
+            ) : (
+              <div className="team-initials">
+                {name
+                  .split(" ")
+                  .map((x) => x[0])
+                  .join("")}
+              </div>
+            )}
             <div>
               <span>{role}</span>
               <h3>{name}</h3>

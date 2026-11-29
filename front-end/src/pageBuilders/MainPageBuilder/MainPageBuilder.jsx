@@ -15,6 +15,7 @@ import {
 import { copy, screens } from "@/src/utils/content";
 import { i18n } from "@/i18n";
 
+import DoctorSection from "@/src/components/sections/DoctorSection/DoctorSection";
 import HeroSection from "@/src/components/sections/HeroSection/HeroSection";
 import TechnologySection from "@/src/components/sections/TechnologySection/TechnologySection";
 import AppSection from "@/src/components/sections/AppSection/AppSection";
@@ -25,7 +26,7 @@ import FinalCtaSection from "@/src/components/sections/FinalCtaSection/FinalCtaS
 
 import Header from "@/src/common/header/Header";
 import Footer from "@/src/common/footer/Footer";
-import Countdown from "@/src/components/Countdown/Countdown";
+// import Countdown from "@/src/components/Countdown/Countdown";
 import DemoForm from "@/src/feature/DemoRequest/DemoRequest";
 
 const supportedLanguages = ["ru", "en", "kk"];
@@ -63,7 +64,6 @@ function Content() {
       savedLanguage = localStorage.getItem(languageStorageKey);
     } catch {
       console.log("error");
-      
     }
 
     i18n.on("languageChanged", persistLanguage);
@@ -84,6 +84,10 @@ function Content() {
 
   return (
     <>
+      <div className="brand-intro" aria-hidden="true">
+        <Image src="/logo.svg" alt="" width={150} height={150} />
+        <span>SaqtauAI</span>
+      </div>
       <div className="motion-progress" aria-hidden="true" />
 
       <Header c={c} locale={locale} />
@@ -92,7 +96,7 @@ function Content() {
         <HeroSection c={c} />
 
         <div className="wrap">
-          <Countdown c={c} />
+          {/* Countdown disabled. */}
 
           <section className="stats">
             {["10+", "7+", "1,000+", "6"].map((stat, i) => (
@@ -108,6 +112,7 @@ function Content() {
 
         <TechnologySection c={c} />
         <AppSection c={c} setLightbox={setLightbox} />
+        <DoctorSection/>
         <ProgressSection c={c} />
         <TeamSection c={c} />
         <FaqSection c={c} />

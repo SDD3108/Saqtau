@@ -17,7 +17,7 @@ export default function Header({ c, locale }) {
   const fixed = useSyncExternalStore(
     subscribeScroll,
     () => window.scrollY > 160,
-    () => false,
+    () => false
   );
   function languagePicker() {
     return (
@@ -41,8 +41,12 @@ export default function Header({ c, locale }) {
         <Logo />
         {!compact && (
           <nav className="desktop-nav">
+            <a href="#saqtau-dr">Saqtau Dr.</a>
             {c.nav.map((n, i) => (
-              <a href={navIds[i] == "contact" ? "/support" : `#${navIds[i]}`} key={n}>
+              <a
+                href={navIds[i] == "contact" ? "/support" : `#${navIds[i]}`}
+                key={n}
+              >
                 {n}
               </a>
             ))}
@@ -79,13 +83,14 @@ export default function Header({ c, locale }) {
         {locale === "en"
           ? "Skip to content"
           : locale === "kk"
-            ? "Мазмұнға өту"
-            : "Перейти к содержимому"}
+          ? "Мазмұнға өту"
+          : "Перейти к содержимому"}
       </a>
       <div id="top" />
       <header className="main-header wrap">{header()}</header>
       {mobileOpen && (
         <nav className="mobile-nav">
+          <a href="#saqtau-dr">Saqtau Dr.</a>
           {c.nav.map((n, i) => (
             <a
               href={navIds[i] == "contact" ? "/support" : `#${navIds[i]}`}

@@ -68,61 +68,58 @@ export default function AppSection({ c, setLightbox }) {
                   </Button>
                 </div>
                 <div className="feature-phones">
-                  <div className="feature-aura" />
-                  <Image
-                    unoptimized
-                    src={`/screens/${["welcome", "home", "assistant", "invite"][i]}.webp`}
-                    alt={c.tabs[i]}
-                    width={620}
-                    height={1265}
-                    loading="lazy"
-                    className="secondary-phone"
-                  />
-                  <Image
-                    unoptimized
-                    src={`/screens/${["scan", "history", "chat", "family"][i]}.webp`}
-                    alt={c.tabs[i]}
-                    width={620}
-                    height={1265}
-                    loading="lazy"
-                    className="primary-phone"
-                  />
+                  {i === 0 ? (
+                    <Image
+                      className="paired-preview"
+                      src="/showcase/phones.webp"
+                      alt={c.tabs[i]}
+                      width={540}
+                      height={570}
+                    />
+                  ) : (
+                    <>
+                      <div className="feature-aura" />
+                      <Image
+                        unoptimized
+                        src={`/screens/${
+                          ["welcome", "home", "assistant", "invite"][i]
+                        }.webp`}
+                        alt={c.tabs[i]}
+                        width={620}
+                        height={1265}
+                        loading="lazy"
+                        className="secondary-phone"
+                      />
+                      <Image
+                        unoptimized
+                        src={`/screens/${
+                          ["scan", "history", "chat", "family"][i]
+                        }.webp`}
+                        alt={c.tabs[i]}
+                        width={620}
+                        height={1265}
+                        loading="lazy"
+                        className="primary-phone"
+                      />
+                    </>
+                  )}
                 </div>
               </div>
             </TabsContent>
           ))}
         </Tabs>
-        <p className="screen-note">{c.screenNote}</p>
-        <div className="gallery-heading">
-          <h3>{c.gallery}</h3>
-          <span>01 — 10</span>
-        </div>
-        <div className="screen-gallery">
-          {screens.map((s, i) => (
-            <button
-              key={s}
-              onClick={() => setLightbox(i)}
-              aria-label={`${c.screen}: ${c.galleryItems[i]}`}
-            >
-              <div>
-                <Image
-                  unoptimized
-                  src={`/screens/${s}.webp`}
-                  alt={c.galleryItems[i]}
-                  loading="lazy"
-                  width={620}
-                  height={1265}
-                />
-                <span className="gallery-plus">
-                  <Plus />
-                </span>
-              </div>
-              <span>
-                {String(i + 1).padStart(2, "0")}
-                <strong>{c.galleryItems[i]}</strong>
-              </span>
-            </button>
-          ))}
+        <div className="clinic-promo">
+          <div>
+            <p className="eyebrow">CLINIC</p>
+            <h3>{c.clinicTitle}</h3>
+            <p>{c.clinicBody}</p>
+          </div>
+          <Image
+            src="/showcase/clinic.webp"
+            alt="Clinic"
+            width={610}
+            height={430}
+          />
         </div>
       </div>
     </section>
