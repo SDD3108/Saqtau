@@ -20,7 +20,7 @@ export default function TeamSection({ c }) {
           ["yerkin", "Yerkin Sayanur", c.founder, c.founderBio],
           [
             null,
-            "Yerkezhan Abil",
+            "Abil Yerkezhan",
             "Product Manager",
             "Product strategy · User experience",
           ],
@@ -36,10 +36,15 @@ export default function TeamSection({ c }) {
             "UX/UI Designer",
             "AITU College · Figma · UX/UI",
           ],
-          [null, "Ismatulla Akpar", "COS", "Product quality · Operations"],
           [
             null,
-            "Almansur Yersaiyn",
+            "Akpar Ismatulla",
+            "COS",
+            "Product quality · Operations",
+          ],
+          [
+            null,
+            "Yersaiyn Almansur",
             "Backend Engineer",
             "API · Data architecture · Server infrastructure",
           ],
