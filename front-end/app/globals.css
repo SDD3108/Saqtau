@@ -770,8 +770,8 @@ h2 {
   flex-shrink: 0;
 }
 .product-section {
-  background: #101018;
-  border-block: 1px solid #ffffff0c;
+  background: #090910;
+  /* border-block: 1px solid #ffffff0c; */
 }
 .product-tabs > [data-slot="tabs-list"] {
   height: 46px;

@@ -139,8 +139,8 @@ export default function DoctorSection() {
         <h2>{t[0]}</h2>
         <p>{t[1]}</p>
       </div>
-      <Button className="primary-btn" onClick={() => open(true)}>
-        {t[2]}
+      <Button className="primary-btn" asChild>
+        <a href="/support">{t[2]}</a>
       </Button>
       <a className="dr-login-link" href="https://doctor.saqtauai.com">
         {d.login}
@@ -161,7 +161,7 @@ export default function DoctorSection() {
             <h3>{title}</h3>
             <p>{d.body[i]}</p>
             <div className="dr-status-row">
-              {i === 0 ? (
+              {i == 0 ? (
                 <>
                   <span className="dr-pill green">
                     <Icon name="yes" />

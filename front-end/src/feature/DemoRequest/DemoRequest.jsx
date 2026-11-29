@@ -1,158 +1,102 @@
 "use client";
-import { privacyHref } from "@/src/feature/Privacy/links";
-import { useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  CheckCircle2,
-  Mail,
-  LoaderCircle,
-} from "lucide-react";
-import { Button } from "@/src/ui/button";
+
+import { ArrowUpRight, Smartphone } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
   DialogDescription,
 } from "@/src/ui/dialog";
-import { Input } from "@/src/ui/input";
 import { useSiteStore } from "@/src/store/DemoStore/demoStore";
-import { demoSchema } from "@/src/feature/DemoRequest/demoSchema";
-import { requestDemo } from "@/src/utils/api";
-export default function DemoForm({ c, locale }) {
-  const { demoOpen, setDemoOpen } = useSiteStore();
-  const [status, setStatus] = useState("idle");
-  const [error, setError] = useState("");
-  async function submit(e) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const data = {
-      firstName: form.get("firstName"),
-      lastName: form.get("lastName"),
-      email: form.get("email"),
-      consent: form.get("consent") === "on",
-      locale,
-      website: form.get("website"),
-    };
-    const valid = demoSchema.safeParse(data);
-    if (!valid.success) {
-      setError(c.invalid);
-      setStatus("error");
-      return;
-    }
-    setStatus("sending");
-    setError("");
-    try {
-      await requestDemo(valid.data);
-      setStatus("success");
-    } catch {
-      setStatus("error");
-      setError(c.formError);
-    }
-  }
+
+const translations = {
+  ru: {
+    title: "Стать тестировщиком",
+    description:
+      "Выберите вашу платформу и присоединяйтесь к тестированию SaqtauAI.",
+    ios: "Присоединиться через TestFlight",
+    android: "Открыть в Google Play",
+  },
+  en: {
+    title: "Become a tester",
+    description: "Choose your platform and join SaqtauAI testing.",
+    ios: "Join through TestFlight",
+    android: "Open in Google Play",
+  },
+  kk: {
+    title: "Тестілеуге қосылу",
+    description: "Платформаңызды таңдап, SaqtauAI тестілеуіне қосылыңыз.",
+    ios: "TestFlight арқылы қосылу",
+    android: "Google Play арқылы ашу",
+  },
+};
+
+const platforms = [
+  {
+    id: "ios",
+    name: "iOS",
+    href: "https://testflight.apple.com/join/K8VsqZzU",
+  },
+  {
+    id: "android",
+    name: "Android",
+    href: "https://play.google.com/store/apps/details?id=com.sd3108.SaqtauAI",
+  },
+];
+
+export default function DemoForm({ locale = "ru" }) {
+  const demoOpen = useSiteStore((state) => state.demoOpen);
+  const setDemoOpen = useSiteStore((state) => state.setDemoOpen);
+
+  const language = locale.split("-")[0];
+  const t = translations[language] || translations.ru;
+
   return (
-    <Dialog
-      open={demoOpen}
-      onOpenChange={(open) => {
-        setDemoOpen(open);
-        if (!open) {
-          setStatus("idle");
-          setError("");
-        }
-      }}
-    >
+    <Dialog open={demoOpen} onOpenChange={setDemoOpen}>
       <DialogContent className="demo-dialog">
-        <div className="dialog-icon">
-          {status === "success" ? <CheckCircle2 /> : <Mail />}
-        </div>
-        <DialogTitle>
-          {status === "success" ? c.success : c.formTitle}
-        </DialogTitle>
-        <DialogDescription>
-          {status === "success" ? c.successText : c.formDesc}
-        </DialogDescription>
-        {status === "success" ? (
-          <Button className="primary-btn" onClick={() => setDemoOpen(false)}>
-            {c.done}
-            <Check />
-          </Button>
-        ) : (
-          <form onSubmit={submit} className="demo-form">
-            <div className="name-fields">
-              <label htmlFor="firstName">
-                {c.firstName}
-                <Input
-                  id="firstName"
-                  name="firstName"
-                  autoComplete="given-name"
-                  maxLength={80}
-                  required
-                  disabled={status === "sending"}
-                />
-              </label>
-              <label htmlFor="lastName">
-                {c.lastName}
-                <Input
-                  id="lastName"
-                  name="lastName"
-                  autoComplete="family-name"
-                  maxLength={80}
-                  required
-                  disabled={status === "sending"}
-                />
-              </label>
-            </div>
-            <label htmlFor="email">
-              {c.email}
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                autoComplete="email"
-                maxLength={254}
-                required
-                disabled={status === "sending"}
-              />
-            </label>
-            <div className="honeypot" aria-hidden="true">
-              <label>
-                Website
-                <input name="website" tabIndex={-1} autoComplete="off" />
-              </label>
-            </div>
-            <label className="consent">
-              <input
-                type="checkbox"
-                name="consent"
-                required
-                disabled={status === "sending"}
-              />
-              <span>{c.consent}</span>
-            </label>
-            <a href={privacyHref(locale)} target="_blank" rel="noopener noreferrer"
-              className="text-sm text-primary underline underline-offset-4">
-              {c.privacy}
-            </a>
-            {error && (
-              <p role="alert" className="form-error">
-                {error}
-              </p>
-            )}
-            <Button
-              type="submit"
-              className="primary-btn w-full"
-              disabled={status === "sending"}
+        <DialogTitle>{t.title}</DialogTitle>
+
+        <DialogDescription>{t.description}</DialogDescription>
+
+        <div className="mt-5 grid gap-3">
+          {platforms.map((platform) => (
+            <a
+              key={platform.id}
+              href={platform.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                flex items-center gap-4 rounded-2xl
+                border border-[#393342] bg-[#191620] p-5
+                text-[#f4f0fa] no-underline
+                transition-colors duration-200
+                hover:border-[#c5a0ff] hover:bg-[#292135]
+                focus-visible:outline-2
+                focus-visible:outline-offset-4
+                focus-visible:outline-[#c5a0ff]
+                motion-reduce:transition-none
+              "
             >
-              {status === "sending" ? c.sending : c.submit}
-              {status === "sending" ? (
-                <LoaderCircle className="animate-spin" />
-              ) : (
-                <ArrowUpRight />
-              )}
-            </Button>
-          </form>
-        )}
+              <Smartphone
+                size={28}
+                className="shrink-0 text-[#c5a0ff]"
+                aria-hidden="true"
+              />
+
+              <span className="min-w-0 flex-1">
+                <strong className="block text-xl font-semibold">
+                  {platform.name}
+                </strong>
+
+                <span className="mt-1 block text-sm text-[#beb5cc]">
+                  {t[platform.id]}
+                </span>
+              </span>
+
+              <ArrowUpRight size={20} className="shrink-0" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
       </DialogContent>
     </Dialog>
   );

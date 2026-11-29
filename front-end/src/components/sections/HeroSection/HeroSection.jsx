@@ -45,8 +45,8 @@ export default function HeroSection({ c }) {
       </div>
       <div className="new-hero-visual">
         <Image
-          className="hero-console-asset"
-          src="/showcase/console.svg"
+          className="hero-console-asset rounded-xl"
+          src="/showcase/dashboard.svg"
           alt="Saqtau Dr"
           width={519}
           height={346}

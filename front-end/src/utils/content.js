@@ -1,7 +1,7 @@
 export const copy = {
   ru: {
     nav: ["Технология", "Приложение", "Развитие", "Команда", "Поддержка"],
-    demo: "Запросить демо",
+    demo: "Стать тестировщиком",
     eyebrow: "HEALTHTECH · СОЗДАНО В АСТАНЕ",
     hero: ["Ближе к себе.", "Ближе к здоровью."],
     intro:
@@ -194,7 +194,7 @@ export const copy = {
   },
   en: {
     nav: ["Technology", "The app", "Our progress", "Team", "Support"],
-    demo: "Request a demo",
+    demo: "Become a tester",
     eyebrow: "HEALTHTECH · BUILT IN ASTANA",
     hero: ["Closer to yourself.", "Closer to wellbeing."],
     intro:
@@ -378,7 +378,7 @@ export const copy = {
   },
   kk: {
     nav: ["Технология", "Қосымша", "Даму", "Команда", "Қолдау"],
-    demo: "Демо сұрату",
+    demo: "Тестілеуге қосылу",
     eyebrow: "HEALTHTECH · АСТАНАДА ЖАСАЛҒАН",
     hero: ["Өзіңізге жақын.", "Саулыққа жақын."],
     intro:
