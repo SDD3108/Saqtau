@@ -51,11 +51,11 @@ export default function ProgressSection({ c }) {
         ))}
       </div>
       <p className="source-note">{c.pilotNote}</p>
-      <div className="award-panel">
+      {/* <div className="award-panel">
         <p className="eyebrow">{c.award}</p>
         <strong>$18,000</strong>
         <p>{c.places}</p>
-      </div>
+      </div> */}
       <div className="funding">
         <div className="funding-intro">
           <p className="eyebrow">BACKED BY BELIEF</p>

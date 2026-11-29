@@ -45,10 +45,19 @@ export default function HeroSection({ c }) {
       </div>
       <div className="new-hero-visual">
         <Image
-          src="/showcase/hero.webp"
-          alt="SaqtauAI · Saqtau Dr"
-          width={630}
-          height={660}
+          className="hero-console-asset"
+          src="/showcase/console.svg"
+          alt="Saqtau Dr"
+          width={519}
+          height={346}
+          priority
+        />
+        <Image
+          className="hero-iphone-asset"
+          src="/showcase/iPhone-main.png"
+          alt="SaqtauAI"
+          width={1354}
+          height={2760}
           priority
         />
       </div>

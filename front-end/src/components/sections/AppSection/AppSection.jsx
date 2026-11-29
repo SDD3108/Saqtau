@@ -70,11 +70,11 @@ export default function AppSection({ c, setLightbox }) {
                 <div className="feature-phones">
                   {i === 0 ? (
                     <Image
-                      className="paired-preview"
-                      src="/showcase/phones.webp"
+                      className="real-checkin-phone"
+                      src="/showcase/iPhone-main.png"
                       alt={c.tabs[i]}
-                      width={540}
-                      height={570}
+                      width={1354}
+                      height={2760}
                     />
                   ) : (
                     <>
@@ -114,12 +114,17 @@ export default function AppSection({ c, setLightbox }) {
             <h3>{c.clinicTitle}</h3>
             <p>{c.clinicBody}</p>
           </div>
-          <Image
-            src="/showcase/clinic.webp"
-            alt="Clinic"
-            width={610}
-            height={430}
-          />
+          <div className="clinic-phone-trio">
+            {[1, 2, 3].map((n) => (
+              <Image
+                key={n}
+                src={`/showcase/phone${n}.svg`}
+                alt={`${c.clinicTitle} · ${n}`}
+                width={184}
+                height={382}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

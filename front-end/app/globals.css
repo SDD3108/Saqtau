@@ -2848,3 +2848,212 @@ footer {
   border-radius: 0;
   box-shadow: none;
 }
+.new-hero-visual {
+  position: relative;
+  min-height: 650px;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 55px;
+}
+.new-hero-visual .hero-console-asset {
+  width: 95%;
+  height: auto;
+}
+.new-hero-visual .hero-iphone-asset {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 45%;
+  height: auto;
+  filter: drop-shadow(0 18px 35px #0006);
+}
+.feature-phones .real-checkin-phone {
+  position: relative;
+  display: block;
+  width: auto;
+  height: 520px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: auto;
+  transform: none;
+}
+.clinic-phone-trio {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  min-width: 0;
+}
+.clinic-phone-trio img {
+  width: calc((100% - 32px) / 3);
+  height: auto;
+  border-radius: 0;
+}
+.dr-login-link {
+  display: inline-flex;
+  margin: 20px 18px;
+  padding: 13px 20px;
+  border: 1px solid #302d3b;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.dr-only {
+  color: #a09aaa;
+  font-size: 14px;
+}
+.dr-cards article {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  min-height: 270px;
+  background: #111019;
+  border-color: #302d3b;
+}
+.dr-cards article .dr-step-number {
+  color: #c5a0ff;
+  font: 12px monospace;
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+}
+.dr-cards article h3 {
+  font-size: 21px;
+  line-height: 1.35;
+}
+.dr-cards article p {
+  font-size: 14px;
+  color: #a09aaa;
+  line-height: 1.5;
+  margin: 15px 0 30px;
+}
+.dr-status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.dr-cards article .dr-pill,
+.dr-cards article .dr-dose {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 7px 10px;
+  border-radius: 99px;
+}
+.dr-status-row img {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+}
+.green,
+.dr-dose.yes {
+  background: #e1f4eb;
+  color: #168b6a;
+}
+.amber {
+  background: #faf0da;
+  color: #9d690d;
+}
+.purple {
+  background: #eee4ff;
+  color: #6336a9;
+}
+.grey,
+.dr-dose.dot {
+  background: #dddce3;
+  color: #494453;
+}
+.dr-cards article .dr-dose {
+  padding: 9px;
+  border-radius: 9px;
+}
+.dr-dose.no {
+  background: #fff1f2;
+  color: #b23350;
+}
+.dr-onboarding {
+  margin-top: 50px;
+  padding: 30px;
+  border: 1px solid #302d3b;
+  border-radius: 18px;
+  background: #111019;
+}
+.dr-onboarding h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #c5a0ff;
+}
+.dr-onboarding ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 0;
+}
+.dr-onboarding li {
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: #24212f;
+  font-size: 14px;
+}
+.dr-onboarding li:last-child {
+  background: #c5a0ff;
+  color: #1a102c;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .new-hero-visual {
+    min-height: 540px;
+  }
+  .dr-login-link {
+    margin-left: 0;
+  }
+  .dr-only {
+    display: block;
+  }
+  .dr-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .clinic-phone-trio {
+    gap: 8px;
+  }
+  .clinic-phone-trio img {
+    width: calc((100% - 16px) / 3);
+  }
+}
+@media (max-width: 450px) {
+  .new-hero-visual {
+    min-height: 400px;
+  }
+  .dr-cards {
+    grid-template-columns: 1fr !important;
+  }
+  .feature-phones .real-checkin-phone {
+    height: 430px;
+  }
+  .dr-onboarding {
+    padding: 20px;
+  }
+}
+
+.dr-cards .dr-pill.green {
+  color: #168b6a;
+}
+.dr-cards .dr-pill.amber {
+  color: #9d690d;
+}
+.dr-cards .dr-pill.purple {
+  color: #6336a9;
+}
+.dr-cards .dr-pill.grey {
+  color: #494453;
+}
+.dr-onboarding li:not(:last-child)::after {
+  content: "→";
+  margin-left: 16px;
+  color: #a09aaa;
+}
