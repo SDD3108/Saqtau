@@ -1,11 +1,39 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
-import { Plus } from "lucide-react";
-import { Button } from "@/src/ui/button";
-import { advisors } from "@/src/utils/content";
+
+const advisors = [
+  [
+    "Kim Kyung-hee",
+    "LG Future Medical Scientist. Премии AstraZeneca и Mayo Clinic за исследования терминальной сердечной недостаточности. Награды Корейского общества кардиологов за лучшие статьи (2019, 2020).",
+    "Clinical AI Advisor, Heart Failure",
+  ],
+  [
+    "Park Sang-won",
+    "Соавтор азиатского регистра внезапной сердечной смерти при сердечной недостаточности (ASIAN-HF, European Journal of Heart Failure).",
+    "Arrhythmia & Patient Safety Advisor",
+  ],
+  [
+    "Emiliana Franco",
+    "Кардиолог, сертифицирована по эхокардиографии. Обучалась тяжёлой сердечной недостаточности и кардиологическим исследованиям. Помогала создавать первый электронный регистр пациентов с сердечной недостаточностью в Jackson Memorial Hospital, Майами.",
+    "Clinical Data & Heart Failure Advisor",
+  ],
+  [
+    "Andre Dias",
+    "Кардиолог Baptist Health, автор публикаций о синдроме такоцубо (стрессовой кардиомиопатии), участник национальных и международных исследований.",
+    "Clinical Research Advisor",
+  ],
+  [
+    "Meng Wei",
+    "Член Американского колледжа кардиологии (FACC) и Европейского общества кардиологов (FESC). Заместитель председателя кардиологического отделения Шанхайской медицинской ассоциации. Входит в редколлегию китайской версии журнала JACC.",
+    "Senior Clinical Advisor, Cardiology & China",
+  ],
+  [
+    "Nathaniel Moulson",
+    "Руководит исследованием виртуальной кардиореабилитации для сельских районов и ведёт исследования по цифровой медицине.",
+    "Digital Health & Remote Care Advisor",
+  ],
+];
 export default function TeamSection({ c }) {
-  const [allAdvisors, setAllAdvisors] = useState(false);
   return (
     <section className="section wrap team-section" id="team">
       <div className="section-heading">
@@ -36,12 +64,7 @@ export default function TeamSection({ c }) {
             "UX/UI Designer",
             "AITU College · Figma · UX/UI",
           ],
-          [
-            null,
-            "Akpar Ismatulla",
-            "COS",
-            "Product quality · Operations",
-          ],
+          [null, "Akpar Ismatulla", "COS", "Product quality · Operations"],
           [
             null,
             "Yersaiyn Almansur",
@@ -77,14 +100,17 @@ export default function TeamSection({ c }) {
       </div>
       <div className="advisors-heading">
         <h3>{c.advisors}</h3>
-        <Button variant="ghost" onClick={() => setAllAdvisors(!allAdvisors)}>
-          {allAdvisors ? c.lessAdvisors : c.allAdvisors}
-          <Plus className={allAdvisors ? "rotate-45" : ""} />
-        </Button>
       </div>
       <div className="advisors">
-        {advisors.slice(0, allAdvisors ? 12 : 6).map(([name, org, role]) => (
+        {advisors.map(([name, org, role], index) => (
           <article key={name}>
+            <Image
+              className="advisor-photo rounded-t-xl"
+              src={`/scientists/${index + 1}.jpeg`}
+              alt={name}
+              width={160}
+              height={160}
+            />
             <span>{role}</span>
             <h4>{name}</h4>
             <p>{org}</p>

@@ -2700,7 +2700,7 @@ footer {
   width: 100%;
   height: 100px;
   object-fit: contain;
-  background: white;
+  /* background: white; */
   padding: 12px;
   border-radius: 10px;
   margin: 18px 0;
@@ -3056,4 +3056,76 @@ footer {
   content: "→";
   margin-left: 16px;
   color: #a09aaa;
+}
+
+/* Partner logos, advisors and opening video */
+.pilot-top .clinic-logo {
+  width: 48px;
+  height: 32px;
+  object-fit: contain;
+  margin: 0 0 0 auto;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  filter: grayscale(1) brightness(0) invert(1);
+}
+.partners .partner-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.partners .partner-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.partner-item img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.partner-item span {
+  font: inherit !important;
+}
+.advisors .advisor-photo {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  /* border-radius: 50%; */
+  margin-bottom: 18px;
+}
+.advisors article {
+  padding: 24px;
+}
+.advisors article p {
+  line-height: 1.65;
+}
+.video-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #08080d;
+  display: grid;
+  place-items: center;
+}
+.video-intro video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.video-intro button {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #777;
+  border-radius: 50%;
+  background: #111;
+  color: white;
+  cursor: pointer;
 }

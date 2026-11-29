@@ -1,4 +1,5 @@
 "use client";
+import VideoIntro from "@/src/components/VideoIntro/VideoIntro";
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -84,10 +85,7 @@ function Content() {
 
   return (
     <>
-      <div className="brand-intro" aria-hidden="true">
-        <Image src="/logo.svg" alt="" width={150} height={150} />
-        <span>SaqtauAI</span>
-      </div>
+      <VideoIntro />
       <div className="motion-progress" aria-hidden="true" />
 
       <Header c={c} locale={locale} />
@@ -112,7 +110,7 @@ function Content() {
 
         <TechnologySection c={c} />
         <AppSection c={c} setLightbox={setLightbox} />
-        <DoctorSection/>
+        <DoctorSection />
         <ProgressSection c={c} />
         <TeamSection c={c} />
         <FaqSection c={c} />

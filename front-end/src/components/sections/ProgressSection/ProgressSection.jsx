@@ -1,8 +1,48 @@
 "use client";
 import Image from "next/image";
-import { Globe2, MoveUpRight } from "lucide-react";
+import { Globe2 } from "lucide-react";
 import { pilots } from "@/src/utils/content";
+import PartnersMarquee from "@/src/components/PartnersMarquee/PartnersMarquee";
+
 export default function ProgressSection({ c }) {
+  const partners = [
+    {
+      name: "Incheon Medical Center",
+      src: "/partners/Incheon_Medical_Center_white.png",
+    },
+    {
+      name: "Inuulitsivik Health Centre",
+      src: "/partners/Inuulitsivik_Health_Centre_white.png",
+    },
+    {
+      name: "Jiahui International Hospital",
+      src: "/partners/Jiahui_International_Hospital_white.png",
+    },
+    {
+      name: "Kangwon National University Hospital",
+      src: "/partners/Kangwon_National_University_Hospital_white.png",
+    },
+    {
+      name: "Qinghai Cardiovascular Hospital",
+      src: "/partners/Qinghai_Cardiovascular_Hospital_white.png",
+    },
+    {
+      name: "Seogwipo Medical Center",
+      src: "/partners/Seogwipo_Medical_Center_white.png",
+    },
+    {
+      name: "SinoUnited Health",
+      src: "/partners/SinoUnited_Health_white.png",
+    },
+    {
+      name: "Sioux Lookout Meno Ya Win Health Centre",
+      src: "/partners/Sioux_Lookout_Meno_Ya_Win_Health_Centre_white.png",
+    },
+    {
+      name: "Weeneebayko Area Health Authority",
+      src: "/partners/Weeneebayko_Area_Health_Authority_white.png",
+    },
+  ];
   return (
     <section className="section wrap progress-section" id="progress">
       <div className="section-heading">
@@ -23,28 +63,27 @@ export default function ProgressSection({ c }) {
             <div className="pilot-top">
               <span>{String(i + 1).padStart(2, "0")}</span>
               <span>{c.country[i]}</span>
-              <MoveUpRight size={18} />
+              {/* <Image
+                className="clinic-logo"
+                src={`/showcase/${
+                  [
+                    "AMU.webp",
+                    "TCC.png",
+                    "se.jpg",
+                    "hmc.png",
+                    "china.png",
+                    "sh.png",
+                  ][i]
+                }`}
+                alt={org}
+                width={100}
+                height={32}
+              /> */}
             </div>
             <h3>
               {city}
               <span className="map-dot" />
             </h3>
-            <Image
-              className="clinic-logo"
-              src={`/showcase/${
-                [
-                  "AMU.webp",
-                  "TCC.png",
-                  "se.jpg",
-                  "hmc.png",
-                  "china.png",
-                  "sh.png",
-                ][i]
-              }`}
-              alt={org}
-              width={240}
-              height={120}
-            />
             <p>{org}</p>
             <span className="coordinates">{coordinates}</span>
           </article>
@@ -96,32 +135,14 @@ export default function ProgressSection({ c }) {
       </div>
       <div className="partners">
         <p>{c.partners}</p>
-        <div>
-          <span>
-            ASTANA IT
-            <br />
-            <b>UNIVERSITY</b>
-          </span>
-          <span>
-            SEJONG
-            <br />
-            <b>HEART HOSPITAL</b>
-          </span>
-          <span className="serif-wordmark">
-            MedHub <small>HAQ</small>
-          </span>
-          <span>
-            HAYAT
-            <br />
-            <b>MEDICAL</b>
-          </span>
-          <span className="serif-wordmark">GT-MED</span>
-          <span>
-            TORONTO
-            <br />
-            <b>HEART CENTRE</b>
-          </span>
-        </div>
+        <PartnersMarquee>
+          {partners.map((partner) => (
+            <span className="partner-item" key={partner.src}>
+              <Image src={partner.src} alt="" width={40} height={40} />
+              <span>{partner.name}</span>
+            </span>
+          ))}
+        </PartnersMarquee>
       </div>
     </section>
   );
