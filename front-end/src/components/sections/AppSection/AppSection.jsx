@@ -12,6 +12,7 @@ import {
 import { Button } from "@/src/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/src/ui/tabs";
 import { useSiteStore } from "@/src/store/DemoStore/demoStore";
+import { useTranslation } from "react-i18next";
 
 const tabIcons = [ScanFace, Activity, AudioLines, Heart];
 
@@ -69,6 +70,10 @@ function PhonePreview({ index, label }) {
 
 export default function AppSection({ c }) {
   const setDemoOpen = useSiteStore((state) => state.setDemoOpen);
+
+  const { i18n } = useTranslation();
+  const lang = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0];
+  const imageLang = lang == "kk" || lang == "kz" ? "kz" : lang == "ru" ? "ru" : "en";
 
   return (
     <section
@@ -191,7 +196,7 @@ export default function AppSection({ c }) {
             {[1, 2, 3].map((number) => (
               <Image
                 key={number}
-                src={`/showcase/phone${number}.svg`}
+                src={`/screens/phone${number}_${imageLang}.svg`}
                 alt={`${c.clinicTitle} · ${number}`}
                 width={184}
                 height={382}

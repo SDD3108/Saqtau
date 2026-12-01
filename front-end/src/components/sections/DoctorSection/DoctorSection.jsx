@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/src/ui/button";
+
 const text = {
   ru: [
     "Пациент дома. Врач рядом.",
@@ -130,6 +131,8 @@ export default function DoctorSection() {
   const { i18n } = useTranslation();
   const t = text[i18n.language] || text.ru;
   const d = details[i18n.language] || details.ru;
+  const lang = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0];
+  const imageLang = lang == "kk" || lang == "kz" ? "kz" : lang == "ru" ? "ru" : "en";
   return (
     <section id="saqtau-dr" className="section wrap">
       <p className="eyebrow">03 / SAQTAU DR.</p>
@@ -149,7 +152,7 @@ export default function DoctorSection() {
       <p className="screen-note">{t[9]}</p>
       <Image
         className="mt-8 block h-auto w-full rounded-2xl border border-white/15"
-        src="/showcase/dashboard.svg"
+        src={`/screens/dashboard_${imageLang}.svg`}
         width={1003}
         height={704}
         alt="Saqtau Dr. dashboard"

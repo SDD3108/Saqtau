@@ -3,8 +3,14 @@ import Image from "next/image";
 import { ArrowUpRight, ArrowRight, ShieldCheck } from "lucide-react";
 import { Button } from "@/src/ui/button";
 import { useSiteStore } from "@/src/store/DemoStore/demoStore";
+import { useTranslation } from "react-i18next";
+
 export default function HeroSection({ c }) {
   const { setDemoOpen } = useSiteStore();
+  const { i18n } = useTranslation();
+  const lang = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0];
+
+  const imageLang = lang == "kk" || lang == "kz" ? "kz" : lang == "ru" ? "ru" : "en";
   return (
     <section className="hero wrap">
       <div className="hero-glow" />
@@ -37,7 +43,7 @@ export default function HeroSection({ c }) {
       <div className="new-hero-visual">
         <Image
           className="hero-console-asset rounded-xl"
-          src="/showcase/dashboard.svg"
+          src={`/screens/dashboard_${imageLang}.svg`}
           alt="Saqtau Dr"
           width={1003}
           height={704}
