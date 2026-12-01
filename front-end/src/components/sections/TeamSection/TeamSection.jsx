@@ -35,9 +35,114 @@ const advisors = [
     "Digital Health & Remote Care Advisor",
   ],
 ];
+const members = [
+  {
+    id: "yerkin",
+    photo: "yerkin",
+    name: "Yerkin Sayanur",
+    translations: null,
+  },
+  {
+    id: "yerkezhan",
+    photo: "yerkezhan",
+    name: "Abil Yerkezhan",
+    translations: {
+      ru: {
+        role: "CMO / Менеджер продукта",
+        bio: "Полуфиналистка международного конкурса Technovation Girls · Участница NYAS Junior Academy",
+      },
+      en: {
+        role: "CMO / Product Manager",
+        bio: "Technovation Girls Global Semi-Finalist · NYAS Junior Academy Member",
+      },
+      kk: {
+        role: "CMO / Өнім менеджері",
+        bio: "Technovation Girls халықаралық байқауының жартылай финалисі · NYAS Junior Academy мүшесі",
+      },
+    },
+  },
+  {
+    id: "damir",
+    photo: "damir",
+    name: "Satimov Damir",
+    translations: {
+      ru: {
+        role: "CTO / Ведущий разработчик",
+        bio: "Middle+ Full Stack разработчик · BIL · Архитектура веб- и мобильных приложений",
+      },
+      en: {
+        role: "CTO / Lead Developer",
+        bio: "Middle+ Full Stack Developer · BIL · Web & Mobile Architecture",
+      },
+      kk: {
+        role: "CTO / Жетекші әзірлеуші",
+        bio: "Middle+ Full Stack әзірлеуші · BIL · Веб және мобильді қосымшалар архитектурасы",
+      },
+    },
+  },
+  {
+    id: "amirkhan",
+    photo: "alish",
+    name: "XZ Amirkhan",
+    translations: {
+      ru: {
+        role: "COO",
+        bio: "LaunchX · Акселерационная программа в Сан-Франциско · Привлёк $60 000 для стартапов",
+      },
+      en: {
+        role: "COO / Chief Operating Officer",
+        bio: "LaunchX · San Francisco Acceleration Program · Raised $60,000 for Startups",
+      },
+      kk: {
+        role: "COO / Операциялық директор",
+        bio: "LaunchX · Сан-Францискодағы акселерациялық бағдарлама · Стартаптарға $60 000 инвестиция тартқан",
+      },
+    },
+  },
+  {
+    id: "ismatulla",
+    photo: "isma",
+    name: "Akpar Ismatulla",
+    translations: {
+      ru: {
+        role: "COS",
+        bio: "Качество продукта · Операционные процессы",
+      },
+      en: {
+        role: "COS",
+        bio: "Product Quality · Operations",
+      },
+      kk: {
+        role: "COS",
+        bio: "Өнім сапасы · Операциялық процестер",
+      },
+    },
+  },
+  {
+    id: "almansur",
+    photo: "alma",
+    name: "Yersaiyn Almansur",
+    translations: {
+      ru: {
+        role: "Backend-инженер",
+        bio: "API · Архитектура данных · Серверная инфраструктура",
+      },
+      en: {
+        role: "Backend Engineer",
+        bio: "API · Data Architecture · Server Infrastructure",
+      },
+      kk: {
+        role: "Backend инженері",
+        bio: "API · Деректер архитектурасы · Сервер инфрақұрылымы",
+      },
+    },
+  },
+];
 export default function TeamSection({ c }) {
   const { i18n } = useTranslation();
-  const locale = ["ru", "en", "kk"].includes(i18n.language) ? i18n.language : "ru";
+  const locale = ["ru", "en", "kk"].includes(i18n.language)
+    ? i18n.language
+    : "ru";
   const t = teamCopy[locale];
   return (
     <section className="section wrap team-section" id="team">
@@ -49,59 +154,37 @@ export default function TeamSection({ c }) {
         </div>
       </div>
       <div className="founders">
-        {[
-          ["yerkin", "Yerkin Sayanur", c.founder, c.founderBio],
-          [
-            null,
-            "Abil Yerkezhan",
-            "Product Manager",
-            "Product strategy · User experience",
-          ],
-          [
-            null,
-            "Satimov Damir",
-            "CTO / Lead Developer",
-            "Middle+ Full Stack Developer · BIL · Web & mobile architecture",
-          ],
-          [
-            null,
-            "Ғалымбек Әлішер",
-            "UX/UI Designer",
-            "AITU College · Figma · UX/UI",
-          ],
-          [null, "Akpar Ismatulla", "COS", "Product quality · Operations"],
-          [
-            null,
-            "Yersaiyn Almansur",
-            "Backend Engineer",
-            "API · Data architecture · Server infrastructure",
-          ],
-        ].map(([photo, name, role, bio], index) => (
-          <article key={name}>
-            {photo ? (
-              <Image
-                unoptimized
-                src={`/${photo}.png`}
-                alt={name}
-                width={350}
-                height={350}
-                loading="lazy"
-              />
-            ) : (
-              <div className="team-initials">
-                {name
-                  .split(" ")
-                  .map((x) => x[0])
-                  .join("")}
+        {members.map((member) => {
+          const translated = member.translations ? member.translations[locale] || member.translations.ru : {role: c.founder,bio: c.founderBio};
+          return (
+            <article key={member.id}>
+              {member.photo ? (
+                <Image
+                  unoptimized
+                  src={`/${member.photo}.png`}
+                  alt={member.name}
+                  width={350}
+                  height={350}
+                  loading="lazy"
+                />
+              ) : (
+                <div className="team-initials">
+                  {member.name
+                    .split(" ")
+                    .filter(Boolean)
+                    .map((part) => part[0])
+                    .join("")}
+                </div>
+              )}
+
+              <div>
+                <span>{translated.role}</span>
+                <h3>{member.name}</h3>
+                <p>{translated.bio}</p>
               </div>
-            )}
-            <div>
-              <span>{index ? t.roles[index] : role}</span>
-              <h3>{name}</h3>
-              <p>{index ? t.team[index] : bio}</p>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
       <div className="advisors-heading">
         <h3>{c.advisors}</h3>
@@ -119,7 +202,10 @@ export default function TeamSection({ c }) {
             <span>{t.advisorRoles[index]}</span>
             <h4>{name}</h4>
             <p>{t.short[index]}</p>
-            <details><summary>{c.moreBio}</summary><p>{locale === "ru" ? org : t.bios[index]}</p></details>
+            <details>
+              <summary>{c.moreBio}</summary>
+              <p>{locale === "ru" ? org : t.bios[index]}</p>
+            </details>
           </article>
         ))}
       </div>

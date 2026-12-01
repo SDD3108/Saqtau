@@ -38,9 +38,7 @@ function Content() {
 
   const { i18n: translation } = useTranslation();
 
-  const locale = supportedLanguages.includes(translation.language)
-    ? translation.language
-    : "ru";
+  const locale = supportedLanguages.includes(translation.language) ? translation.language : "ru";
 
   const c = copy[locale];
 
@@ -105,7 +103,7 @@ function Content() {
             ))}
           </section>
 
-          <p className="source-note">{c.source}</p>
+          {/* <p className="source-note">{c.source}</p> */}
         </div>
 
         <TechnologySection c={c} />
