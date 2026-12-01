@@ -103,7 +103,7 @@ export default function ProgressSection({ c }) {
         <div className="funding-data">
           <div className="funding-row">
             <div>
-              <p>
+              <p className="funding-text">
                 <span className="status-dot" />
                 {c.grants}
               </p>

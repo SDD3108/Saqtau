@@ -34,7 +34,7 @@ const advisors = [
     "Руководит исследованием виртуальной кардиореабилитации для сельских районов и ведёт исследования по цифровой медицине.",
     "Digital Health & Remote Care Advisor",
   ],
-];
+]
 const members = [
   {
     id: "yerkin",
@@ -82,8 +82,8 @@ const members = [
   },
   {
     id: "amirkhan",
-    photo: "alish",
-    name: "XZ Amirkhan",
+    photo: "amirkhan",
+    name: "Temirzhanov Amirkhan",
     translations: {
       ru: {
         role: "COO",
@@ -137,7 +137,64 @@ const members = [
       },
     },
   },
-];
+  {
+    id: "amina",
+    photo: "amina",
+    name: "Isabek Amina",
+    translations: {
+      ru: {
+        role: "CBDO",
+        bio: "Студент NYU Shanghai по специальности «Биология» · Научный ассистент в области вычислительной химии · Стажёр в сфере здравоохранения",
+      },
+      en: {
+        role: "CBDO",
+        bio: "Biology student at NYU Shanghai · Research assistant in computational chemistry · Healthcare intern",
+      },
+      kk: {
+        role: "CBDO",
+        bio: "NYU Shanghai биология факультетінің студенті · Есептеу химиясы бойынша ғылыми ассистент · Медицина саласының тағылымгері",
+      },
+    },
+  },
+  {
+    id: "alish",
+    photo: "alish",
+    name: "Galymbek Alisher",
+    translations: {
+      ru: {
+        role: "UI/UX-дизайнер",
+        bio: "Студент колледжа AITU · UI/UX-дизайн в Figma · Победитель конкурса",
+      },
+      en: {
+        role: "UI/UX Designer",
+        bio: "AITU College student · UI/UX design in Figma · Competition winner",
+      },
+      kk: {
+        role: "UI/UX дизайнері",
+        bio: "AITU колледжінің студенті · Figma-да UI/UX дизайн · Байқау жеңімпазы",
+      },
+    },
+  },
+  {
+    id: "arkat",
+    photo: "arkat",
+    name: "Asanov Arkat",
+    translations: {
+      ru: {
+        role: "CSO",
+        bio: "Студент колледжа AITU · UI/UX-дизайн в Figma · Победитель конкурса",
+      },
+      en: {
+        role: "CSO",
+        bio: "IOAI іріктеу кезеңі — 740 қатысушының ішінде 15-орын · JOAI — 204 қатысушының ішінде 17-орын",
+      },
+      kk: {
+        role: "CSO",
+        bio: "Отборочный этап IOAI — 15-е место из 740 · JOAI — 17-е место из 204",
+      },
+    },
+  },
+]
 export default function TeamSection({ c }) {
   const { i18n } = useTranslation();
   const language = (i18n.resolvedLanguage || i18n.language || "ru").split("-")[0];
@@ -153,7 +210,7 @@ export default function TeamSection({ c }) {
         </div>
       </div>
       <div className="founders">
-        {members.map((member) => {
+        {members.slice(0,9).map((member)=>{
           const translated = member.translations ? member.translations[locale] || member.translations.ru : {role: c.founder,bio: c.founderBio};
           return (
             <article key={member.id}>
