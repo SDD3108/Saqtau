@@ -59,7 +59,7 @@ export default function TechnologySection({ c }) {
               muted
               loop
               playsInline
-              controls
+              // controls
               preload="metadata"
               aria-label="Remote photoplethysmography — SaqtauAI"
             >
