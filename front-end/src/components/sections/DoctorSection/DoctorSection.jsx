@@ -131,66 +131,68 @@ export default function DoctorSection() {
   const t = text[i18n.language] || text.ru;
   const d = details[i18n.language] || details.ru;
   return (
-    <section id="saqtau-dr" className="section wrap dr-section">
+    <section id="saqtau-dr" className="section wrap">
       <p className="eyebrow">03 / SAQTAU DR.</p>
       <div className="heading-row">
         <h2>{t[0]}</h2>
         <p>{t[1]}</p>
       </div>
+      <div className="mt-8 flex flex-wrap items-center gap-4">
       <Button className="primary-btn" asChild>
         <a href="/support">{t[2]}</a>
       </Button>
-      <a className="dr-login-link" href="https://doctor.saqtauai.com">
+      <a className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-white/15 px-5 py-3 text-sm font-semibold hover:bg-white/5" href="https://doctor.saqtauai.com">
         {d.login}
       </a>
-      <span className="dr-only">{d.only}</span>
+      <span className="text-sm text-[#ada8ba]">{d.only}</span>
+      </div>
       <p className="screen-note">{t[9]}</p>
       <Image
-        className="dr-dashboard"
+        className="mt-8 block h-auto w-full rounded-2xl border border-white/15"
         src="/showcase/dashboard.svg"
         width={1003}
         height={704}
         alt="Saqtau Dr. dashboard"
       />
-      <div className="dr-cards">
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {t.slice(3, 7).map((title, i) => (
-          <article key={i}>
-            <small className="dr-step-number">0{i + 1}</small>
-            <h3>{title}</h3>
-            <p>{d.body[i]}</p>
-            <div className="dr-status-row">
+          <article key={i} className="flex min-w-0 flex-col rounded-2xl border border-white/15 bg-[#12111a] p-6">
+            <small className="mb-5 font-mono text-xs tracking-widest text-[#c5a3ff]">0{i + 1}</small>
+            <h3 className="text-xl leading-snug text-[#f4f2f7]">{title}</h3>
+            <p className="mt-4 text-sm leading-relaxed text-[#ada8ba]">{d.body[i]}</p>
+            <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-6">
               {i == 0 ? (
                 <>
-                  <span className="dr-pill green">
+                  <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs leading-tight bg-[#e1f4eb] text-[#168b6a]">
                     <Icon name="yes" />
                     {d.badges[0]}
                   </span>
-                  <span className="dr-pill amber">{d.badges[1]}</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs leading-tight bg-[#faf0da] text-[#9d690d]">{d.badges[1]}</span>
                 </>
               ) : i === 1 ? (
                 <>
-                  <span className="dr-pill purple">
+                  <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs leading-tight bg-[#eee5ff] text-[#6336a9]">
                     <Icon name="waiting" />
                     {d.badges[2]}
                   </span>
-                  <span className="dr-pill green">
+                  <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs leading-tight bg-[#e1f4eb] text-[#168b6a]">
                     <Icon name="yes" />
                     {d.badges[3]}
                   </span>
                 </>
               ) : i === 2 ? (
                 ["yes", "yes", "no", "yes", "dot"].map((x, j) => (
-                  <span key={j} className={`dr-dose ${x}`}>
+                  <span key={j} className={`inline-flex size-8 items-center justify-center rounded-lg ${x === "yes" ? "bg-[#e1f4eb]" : x === "no" ? "bg-[#fff1f2]" : "bg-[#dddce3]"}`}>
                     <Icon name={x} />
                   </span>
                 ))
               ) : (
                 <>
-                  <span className="dr-pill purple">
+                  <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs leading-tight bg-[#eee5ff] text-[#6336a9]">
                     <Icon name="recomendations" />
                     {d.badges[4]}
                   </span>
-                  <span className="dr-pill grey">
+                  <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs leading-tight bg-[#dddce3] text-[#494453]">
                     <Icon name="readed" />
                     {d.badges[5]}
                   </span>
@@ -200,18 +202,18 @@ export default function DoctorSection() {
           </article>
         ))}
       </div>
-      <div className="clinic-promo">
+      <div className="mt-9 grid items-center gap-8 rounded-2xl border border-white/15 bg-[#12111a] p-6 md:grid-cols-2 md:p-8">
         <div>
           <h2>{t[7]}</h2>
-          <p>{t[8]}</p>
+          <p className="mt-5 text-base leading-relaxed text-[#ada8ba]">{t[8]}</p>
         </div>
-        <Image src="/showcase/chart.svg" width={561} height={328} alt={t[7]} />
+        <Image className="h-auto w-full rounded-xl" src="/showcase/chart.svg" width={561} height={328} alt={t[7]} />
       </div>
-      <div className="dr-onboarding">
-        <h3>{d.title}</h3>
-        <ol>
+      <div className="mt-9 rounded-2xl border border-white/15 bg-[#12111a] p-6 sm:p-8">
+        <h3 className="font-mono text-xs uppercase tracking-widest text-[#c5a3ff]">{d.title}</h3>
+        <ol className="mt-6 flex list-none flex-wrap items-center gap-3 p-0">
           {d.steps.map((step, i) => (
-            <li key={i}>{step}</li>
+            <li key={i} className="flex items-center gap-3"><span className={`rounded-full px-4 py-2 text-sm ${i === d.steps.length - 1 ? "bg-[#c5a3ff] font-semibold text-[#1a102c]" : "bg-[#24212f] text-[#d1ccdb]"}`}>{step}</span>{i < d.steps.length - 1 && <span aria-hidden="true" className="text-[#ada8ba]">→</span>}</li>
           ))}
         </ol>
       </div>
