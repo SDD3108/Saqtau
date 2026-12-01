@@ -2,7 +2,7 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
 export default function config(phase) {
   const backend = process.env.BACKEND_URL?.trim();
   if(!backend && phase !== PHASE_DEVELOPMENT_SERVER) throw new Error("BACKEND_URL is required for production. Set your website API URL before building.",);
-  const apiOrigin = (backend || "http://127.0.0.1:4000").replace(/\/$/, "");
+  const apiOrigin = (backend || "http://api.saqtauai.com/api/v1").replace(/\/$/, "");
   if (!["http:", "https:"].includes(new URL(apiOrigin).protocol)) throw new Error("Invalid BACKEND_URL protocol");
   return {
     async headers() {
