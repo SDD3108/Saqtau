@@ -1,7 +1,37 @@
 "use client";
+
+import { useEffect, useRef } from "react";
 import { Activity, ScanFace, ShieldCheck } from "lucide-react";
 import Wave from "@/src/components/Wave/Wave";
+
 export default function TechnologySection({ c }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const preference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+
+    const updatePlayback = () => {
+      if (preference.matches) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    };
+
+    updatePlayback();
+    preference.addEventListener("change", updatePlayback);
+
+    return () => {
+      preference.removeEventListener("change", updatePlayback);
+      video.pause();
+    };
+  }, []);
+
   return (
     <section className="section wrap technology" id="technology">
       <div className="section-heading">
@@ -11,99 +41,59 @@ export default function TechnologySection({ c }) {
           <p>{c.techIntro}</p>
         </div>
       </div>
+
       <div className="technology-grid">
         <div className="signal-panel">
           <div className="panel-top">
             <span>
-              <ScanFace size={17} /> REMOTE PHOTOPLETHYSMOGRAPHY
+              <ScanFace size={17} />
+              REMOTE PHOTOPLETHYSMOGRAPHY
             </span>
             <span className="status-dot" />
           </div>
-          <div className="face-diagram">
-            <div className="scan-corner c1" />
-            <div className="scan-corner c2" />
-            <div className="scan-corner c3" />
-            <div className="scan-corner c4" />
-            <svg viewBox="0 0 220 250" aria-hidden="true">
-              <defs>
-                <radialGradient id="faceGradient">
-                  <stop stopColor="#ba95ff" stopOpacity=".35" />
-                  <stop offset="1" stopColor="#9274db" stopOpacity="0" />
-                </radialGradient>
-                <pattern
-                  id="dots"
-                  width="7"
-                  height="7"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <circle cx="2" cy="2" r="1" fill="#c8b3f2" />
-                </pattern>
-                <mask id="headMask">
-                  <path
-                    d="M110 18C50 18 35 65 45 125C48 156 64 188 84 202L85 226L50 245H170L135 226L136 202C156 188 172 156 175 125C185 65 170 18 110 18Z"
-                    fill="white"
-                  />
-                </mask>
-              </defs>
-              <ellipse
-                cx="110"
-                cy="120"
-                rx="110"
-                ry="120"
-                fill="url(#faceGradient)"
-              />
-              <rect
-                width="220"
-                height="250"
-                fill="url(#dots)"
-                mask="url(#headMask)"
-              />
-              <path
-                d="M57 88L85 76L110 100L137 76L163 88M57 88L65 145L110 170L155 145L163 88M85 76L90 128L110 142L130 128L137 76M90 128L110 100L130 128M65 145L90 128M155 145L130 128M110 170L110 198"
-                stroke="#c7a5ff"
-                strokeOpacity=".6"
-                fill="none"
-              />
-              {[
-                [57, 88],
-                [85, 76],
-                [110, 100],
-                [137, 76],
-                [163, 88],
-                [65, 145],
-                [110, 170],
-                [155, 145],
-                [90, 128],
-                [130, 128],
-              ].map(([x, y]) => (
-                <circle key={`${x}-${y}`} cx={x} cy={y} r="3" fill="#dabfff" />
-              ))}
-            </svg>
-            <div className="scan-line" />
+
+          <div className="relative isolate my-5 overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_16px_48px_rgba(0,0,0,0.25)]">
+            <video
+              ref={videoRef}
+              className="relative z-10 block aspect-[4/3] w-full object-contain sm:aspect-video"
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              aria-label="Remote photoplethysmography — SaqtauAI"
+            >
+              <source src="/video/scan.mp4" type="video/mp4" />
+              <a href="/video/scan.mp4">MP4</a>
+            </video>
           </div>
+
           <div className="wave-panel">
             <span>OPTICAL SIGNAL → PULSE WAVE</span>
             <Wave />
           </div>
+
           <div className="metric-list">
-            {["HR", "HRV", "RR"].map((m, i) => (
-              <div key={m}>
-                <span>{m}</span>
-                <p>{c.metrics[i]}</p>
+            {["HR", "HRV", "RR"].map((metric, index) => (
+              <div key={metric}>
+                <span>{metric}</span>
+                <p>{c.metrics[index]}</p>
               </div>
             ))}
           </div>
         </div>
+
         <div className="steps">
-          {c.steps.map(([title, body], i) => (
+          {c.steps.map(([title, body], index) => (
             <div className="step" key={title}>
-              <span className="step-no">0{i + 1}</span>
+              <span className="step-no">0{index + 1}</span>
               <div>
                 <h3>{title}</h3>
                 <p>{body}</p>
               </div>
             </div>
           ))}
+
           <div className="research-note">
             <Activity size={22} />
             <div>
@@ -113,6 +103,7 @@ export default function TechnologySection({ c }) {
           </div>
         </div>
       </div>
+
       <p className="wellness-note">
         <ShieldCheck size={17} />
         {c.wellness}
