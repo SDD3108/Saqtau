@@ -1,5 +1,7 @@
 "use client";
 import Image from "next/image";
+import { useTranslation } from "react-i18next";
+import { teamCopy } from "./teamCopy";
 
 const advisors = [
   [
@@ -34,6 +36,9 @@ const advisors = [
   ],
 ];
 export default function TeamSection({ c }) {
+  const { i18n } = useTranslation();
+  const locale = ["ru", "en", "kk"].includes(i18n.language) ? i18n.language : "ru";
+  const t = teamCopy[locale];
   return (
     <section className="section wrap team-section" id="team">
       <div className="section-heading">
@@ -71,7 +76,7 @@ export default function TeamSection({ c }) {
             "Backend Engineer",
             "API · Data architecture · Server infrastructure",
           ],
-        ].map(([photo, name, role, bio]) => (
+        ].map(([photo, name, role, bio], index) => (
           <article key={name}>
             {photo ? (
               <Image
@@ -91,9 +96,9 @@ export default function TeamSection({ c }) {
               </div>
             )}
             <div>
-              <span>{role}</span>
+              <span>{index ? t.roles[index] : role}</span>
               <h3>{name}</h3>
-              <p>{bio}</p>
+              <p>{index ? t.team[index] : bio}</p>
             </div>
           </article>
         ))}
@@ -102,7 +107,7 @@ export default function TeamSection({ c }) {
         <h3>{c.advisors}</h3>
       </div>
       <div className="advisors">
-        {advisors.map(([name, org, role], index) => (
+        {advisors.map(([name, org], index) => (
           <article key={name}>
             <Image
               className="advisor-photo rounded-t-xl"
@@ -111,9 +116,10 @@ export default function TeamSection({ c }) {
               width={160}
               height={160}
             />
-            <span>{role}</span>
+            <span>{t.advisorRoles[index]}</span>
             <h4>{name}</h4>
-            <p>{org}</p>
+            <p>{t.short[index]}</p>
+            <details><summary>{c.moreBio}</summary><p>{locale === "ru" ? org : t.bios[index]}</p></details>
           </article>
         ))}
       </div>

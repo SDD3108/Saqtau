@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
-import SignalField from "../../SignalField/SignalField";
-import { ArrowUpRight, ArrowRight, Activity, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ShieldCheck } from "lucide-react";
 import { Button } from "@/src/ui/button";
 import { useSiteStore } from "@/src/store/DemoStore/demoStore";
 export default function HeroSection({ c }) {
@@ -25,17 +24,9 @@ export default function HeroSection({ c }) {
             {c.demo}
             <ArrowUpRight />
           </Button>
-          <a href="#app" className="text-link">
-            {c.explore}
+          <a href="#saqtau-dr" className="text-link">
+            {c.forClinics}
             <ArrowRight size={17} />
-          </a>
-        </div>
-        <div className="audience-links">
-          <a href="#app">
-            SaqtauAI <small>Check-in · 20 sec</small>
-          </a>
-          <a href="#saqtau-dr">
-            Saqtau Dr. <small>Clinic workspace</small>
           </a>
         </div>
         <p className="hero-micro">
@@ -48,8 +39,9 @@ export default function HeroSection({ c }) {
           className="hero-console-asset rounded-xl"
           src="/showcase/dashboard.svg"
           alt="Saqtau Dr"
-          width={519}
-          height={346}
+          width={1003}
+          height={704}
+          sizes="(max-width: 760px) 90vw, 45vw"
           priority
         />
         <Image
@@ -58,6 +50,7 @@ export default function HeroSection({ c }) {
           alt="SaqtauAI"
           width={1354}
           height={2760}
+          sizes="(max-width: 760px) 45vw, 23vw"
           priority
         />
       </div>

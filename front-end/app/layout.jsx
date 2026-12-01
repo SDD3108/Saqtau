@@ -1,9 +1,10 @@
 import "./globals.css";
 import "./style/motion.css";
+import "./style/design.css";
 export const metadata = {
   title: "SaqtauAI",
   description:
-    "SaqtauAI — HealthTech из Астаны. Наблюдение за самочувствием с помощью камеры смартфона. Узнайте о технологии rPPG и запросите демо.",
+    "SaqtauAI — HealthTech из Астаны. Наблюдение за самочувствием с помощью камеры смартфона. Узнайте о технологии rPPG и станьте тестировщиком.",
   metadataBase: new URL("https://saqtauai.com"),
   openGraph: {
     title: "SaqtauAI — Heart health, in focus",

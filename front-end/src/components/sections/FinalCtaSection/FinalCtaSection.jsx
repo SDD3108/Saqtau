@@ -16,7 +16,6 @@ export default function FinalCtaSection({ c }) {
         {c.demo}
         <ArrowUpRight />
       </Button>
-      <span className="cta-date">20.10.2026 / ASTANA</span>
       <Wave className="cta-wave" />
     </section>
   );

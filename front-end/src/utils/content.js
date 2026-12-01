@@ -1,70 +1,147 @@
+export const advisors = [
+  [
+    "Assylzhan Abdullaev",
+    "CortexAI",
+    "Project mentor"
+  ],
+  [
+    "Hyung-Jin Yoon",
+    "Seoul National University",
+    "Scientific advisor"
+  ],
+  [
+    "Shynar Akhmetova",
+    "JanaMen",
+    "Medical advisor"
+  ],
+  [
+    "Roger D. Kamm",
+    "MIT",
+    "Technical advisor"
+  ],
+  [
+    "Jae-Woong Jeong",
+    "KAIST",
+    "Technical advisor"
+  ],
+  [
+    "Togzhan Kozhaly",
+    "MedHub HAQ",
+    "Strategic advisor"
+  ],
+  [
+    "Wenhao Zhang",
+    "Shanghai Jiao Tong University",
+    "Technical advisor"
+  ],
+  [
+    "Yiming Qin",
+    "Tsinghua University",
+    "Technical advisor"
+  ],
+  [
+    "Srinivasa Bolla",
+    "Nazarbayev University",
+    "Academic advisor"
+  ],
+  [
+    "Daniele Tosi",
+    "Nazarbayev University",
+    "Strategic advisor"
+  ],
+  [
+    "Michael Snyder",
+    "Stanford University",
+    "Scientific advisor"
+  ],
+  [
+    "Asiya Dauletkhanova",
+    "Astana Medical University",
+    "Strategic advisor"
+  ]
+];
+
 export const copy = {
-  ru: {
-    nav: ["Технология", "Приложение", "Развитие", "Команда", "Поддержка"],
-    demo: "Стать тестировщиком",
-    eyebrow: "HEALTHTECH · СОЗДАНО В АСТАНЕ",
-    hero: ["Ближе к себе.", "Ближе к здоровью."],
-    intro:
-      "Ваше лицо расскажет больше. SaqtauAI превращает камеру смартфона в инструмент для ежедневного наблюдения за состоянием организма.",
-    explore: "Познакомиться с приложением",
-    micro: "Без носимых устройств. С вниманием к вам.",
-    scan: "Камера считывает сигнал",
-    scanSub: "Небольшой check-in. Большая забота.",
-    launch: "ДО ЗАПУСКА ПРИЛОЖЕНИЯ",
-    launchDate: "20 ноября 2026 · 14:00, Астана",
-    units: ["дней", "часов", "минут", "секунд"],
-    released: "Запланированная дата запуска наступила",
-    releasedSub: "Узнайте у команды о доступности приложения.",
-    launchCta: "Будьте среди первых",
-    statLabels: [
+  "ru": {
+    "nav": [
+      "Технология",
+      "Приложение",
+      "Развитие",
+      "Команда",
+      "Поддержка"
+    ],
+    "demo": "Стать тестировщиком",
+    "eyebrow": "HEALTHTECH · СОЗДАНО В АСТАНЕ",
+    "hero": [
+      "Ближе к себе.",
+      "Ближе к здоровью."
+    ],
+    "intro": "Камера смартфона — для ежедневного наблюдения за состоянием организма. А с Saqtau Dr. ваш врач видит показатели между приёмами.",
+    "explore": "Познакомиться с приложением",
+    "micro": "Без носимых устройств. С вниманием к вам.",
+    "scan": "Камера считывает сигнал",
+    "scanSub": "Небольшой check-in. Большая забота.",
+    "launch": "ДО ЗАПУСКА ПРИЛОЖЕНИЯ",
+    "launchDate": "20 ноября 2026 · 14:00, Астана",
+    "units": [
+      "дней",
+      "часов",
+      "минут",
+      "секунд"
+    ],
+    "released": "Запланированная дата запуска наступила",
+    "releasedSub": "Узнайте у команды о доступности приложения.",
+    "launchCta": "Будьте среди первых",
+    "statLabels": [
       "врачей вовлечены",
       "контактов с клиниками",
       "записей в собственном датасете",
-      "стран в программе пилотов",
+      "стран в программе пилотов"
     ],
-    source: "По данным презентации SaqtauAI · Global Clinical Pilots 2026",
-    techTag: "01 / ТЕХНОЛОГИЯ",
-    techTitle: "Большие возможности.\nОдна камера.",
-    techIntro:
-      "rPPG замечает то, что не видит глаз: микроскопические изменения цвета кожи, связанные с кровотоком.",
-    steps: [
+    "source": "По данным презентации SaqtauAI · Global Clinical Pilots 2026",
+    "techTag": "01 / ТЕХНОЛОГИЯ",
+    "techTitle": "Большие возможности.\nОдна камера.",
+    "techIntro": "rPPG замечает то, что не видит глаз: микроскопические изменения цвета кожи, связанные с кровотоком.",
+    "steps": [
       [
         "Посмотрите в камеру",
-        "Откройте приложение, расположитесь в хорошем освещении и следуйте подсказкам.",
+        "Откройте приложение, расположитесь в хорошем освещении и следуйте подсказкам."
       ],
       [
         "Дайте AI увидеть сигнал",
-        "Алгоритм анализирует изменения цвета кожи и извлекает пульсовую волну.",
+        "Алгоритм анализирует изменения цвета кожи и извлекает пульсовую волну."
       ],
       [
         "Узнайте себя лучше",
-        "Следите за показателями и их динамикой в понятном интерфейсе.",
-      ],
+        "Следите за показателями и их динамикой в понятном интерфейсе."
+      ]
     ],
-    metrics: [
+    "metrics": [
       "Частота сердечных сокращений",
       "Вариабельность сердечного ритма",
-      "Частота дыхания · в разработке",
+      "Частота дыхания · в разработке"
     ],
-    research: "От сигнала — к доказательствам",
-    researchBody:
-      "Мы развиваем rPPG и сравниваем результаты с референсными датчиками, включая Polar H10. Клиническая валидация — отдельный этап развития продукта.",
-    wellness:
-      "Приложение для наблюдения за самочувствием. Не заменяет врача, диагностику или экстренную помощь.",
-    productTag: "02 / ПРИЛОЖЕНИЕ",
-    productTitle: "Ваш маленький\nежедневный ритуал.",
-    productIntro:
-      "От первого check-in до заботы о близких — всё в одном спокойном пространстве.",
-    tabs: ["Check-in", "Динамика", "AI-помощник", "Семья"],
-    features: [
+    "research": "От сигнала — к доказательствам",
+    "researchBody": "Мы развиваем rPPG и сравниваем результаты с референсными датчиками, включая Polar H10. Клиническая валидация — отдельный этап развития продукта.",
+    "wellness": "Приложение для наблюдения за самочувствием. Не заменяет врача, диагностику или экстренную помощь.",
+    "productTag": "02 / ПРИЛОЖЕНИЕ",
+    "productTitle": "Ваш маленький\nежедневный ритуал.",
+    "productIntro": "От первого check-in до заботы о близких — всё в одном спокойном пространстве.",
+    "tabs": [
+      "Check-in",
+      "Динамика",
+      "AI-помощник",
+      "Семья"
+    ],
+    "features": [
       [
         "Минута для себя",
         "Пошаговое сканирование лица и понятный обзор самочувствия. Начните с простого ежедневного check-in.",
         [
           "Подсказки во время сканирования",
           "Результаты в одном месте",
-          "История ваших check-in",
-        ],
+          "История ваших check-in"
+        ]
       ],
       [
         "Видеть больше, чем цифру",
@@ -72,8 +149,8 @@ export const copy = {
         [
           "Наглядные графики",
           "История за 7 и 30 дней",
-          "Ежедневные наблюдения",
-        ],
+          "Ежедневные наблюдения"
+        ]
       ],
       [
         "Пространство для разговора",
@@ -81,8 +158,8 @@ export const copy = {
         [
           "Текстовый и голосовой формат",
           "Подсказки для рефлексии",
-          "Быстрый переход к check-in",
-        ],
+          "Быстрый переход к check-in"
+        ]
       ],
       [
         "Забота становится ближе",
@@ -90,13 +167,13 @@ export const copy = {
         [
           "Приглашение по ссылке",
           "Семейное пространство",
-          "Управление разрешениями",
-        ],
-      ],
+          "Управление разрешениями"
+        ]
+      ]
     ],
-    screenNote: "Экраны дизайна приложения. Показатели на макетах — пример.",
-    gallery: "Больше деталей приложения",
-    galleryItems: [
+    "screenNote": "Экраны дизайна приложения. Показатели на макетах — пример.",
+    "gallery": "Больше деталей приложения",
+    "galleryItems": [
       "Первый запуск",
       "Главный экран",
       "Check-in",
@@ -106,163 +183,180 @@ export const copy = {
       "Семья",
       "Приглашение",
       "Уведомления",
-      "Настройки",
+      "Настройки"
     ],
-    tractionTag: "03 / РАЗВИТИЕ",
-    tractionTitle: "Из Астаны.\nС глобальным взглядом.",
-    tractionIntro:
-      "Сотрудничество с врачами и исследователями помогает нам строить технологию, которой можно доверять.",
-    pilots: "География клинических пилотов",
-    pilotNote:
-      "Организации, представленные в программе Global Clinical Pilots 2026. Участие в программе не означает медицинскую сертификацию продукта.",
-    funding: "Поддержка, которая\nдвигает нас вперёд.",
-    grants: "Грантовое финансирование",
-    progress: "Привлечение в процессе",
-    progressNote: "Не включено в полученное финансирование",
-    partners: "Клиническая и стратегическая экосистема",
-    teamTag: "04 / КОМАНДА",
-    teamTitle: "Люди за технологией.",
-    teamIntro:
-      "Предпринимательский подход. Медицинская экспертиза. Общая цель — сделать заботу о себе доступнее.",
-    founder: "Основатель и CEO",
-    cofounder: "Сооснователь",
-    founderBio:
-      "Astana IT University College · победитель Oylab Accelerator ($10k), финалист Enactus Kazakhstan 2026.",
-    cofounderBio:
-      "New York University Shanghai · предприниматель и энтузиаст стартапов.",
-    advisors: "Научные и медицинские советники",
-    advisorNote: "Команда и советники указаны по презентации проекта.",
-    faqTag: "ЕЩЁ НЕСКОЛЬКО ОТВЕТОВ",
-    faqTitle: "Всё начинается\nс хорошего вопроса.",
-    faqs: [
+    "tractionTag": "04 / РАЗВИТИЕ",
+    "tractionTitle": "Из Астаны.\nС глобальным взглядом.",
+    "tractionIntro": "Сотрудничество с врачами и исследователями помогает нам строить технологию, которой можно доверять.",
+    "pilots": "География клинических пилотов",
+    "pilotNote": "Организации, представленные в программе Global Clinical Pilots 2026. Участие в программе не означает медицинскую сертификацию продукта.",
+    "funding": "Поддержка, которая\nдвигает нас вперёд.",
+    "grants": "Грантовое финансирование",
+    "progress": "Привлечение в процессе",
+    "progressNote": "Не включено в полученное финансирование",
+    "partners": "Клиническая и стратегическая экосистема",
+    "teamTag": "05 / КОМАНДА",
+    "teamTitle": "Люди за технологией.",
+    "teamIntro": "Предпринимательский подход. Медицинская экспертиза. Общая цель — сделать заботу о себе доступнее.",
+    "founder": "Основатель и CEO",
+    "cofounder": "Сооснователь",
+    "founderBio": "Astana IT University College · победитель Oylab Accelerator ($10k), финалист Enactus Kazakhstan 2026.",
+    "cofounderBio": "New York University Shanghai · предприниматель и энтузиаст стартапов.",
+    "advisors": "Научные и медицинские советники",
+    "advisorNote": "Команда и советники указаны по презентации проекта.",
+    "faqTag": "ЕЩЁ НЕСКОЛЬКО ОТВЕТОВ",
+    "faqTitle": "Всё начинается\nс хорошего вопроса.",
+    "faqs": [
       [
         "Нужны ли часы или другие датчики?",
-        "Для camera check-in используется камера смартфона. Дополнительное носимое устройство пользователю не требуется. Качество сигнала зависит от освещения, движения и камеры.",
+        "Для camera check-in используется камера смартфона. Дополнительное носимое устройство пользователю не требуется. Качество сигнала зависит от освещения, движения и камеры."
       ],
       [
         "Это медицинская диагностика?",
-        "Нет. Текущая версия предназначена для наблюдения за самочувствием и исследований. Она не ставит диагнозы, не выявляет заболевания и не заменяет консультацию врача.",
+        "Нет. Текущая версия предназначена для наблюдения за самочувствием и исследований. Она не ставит диагнозы, не выявляет заболевания и не заменяет консультацию врача."
       ],
       [
-        "Когда появится приложение?",
-        "Плановая дата запуска — 20 ноября 2026 года в 14:00 по Астане (UTC+5). Доступность в App Store и Google Play зависит от прохождения проверок магазинов.",
+        "Как начать пользоваться?",
+        "Нажмите «Стать тестировщиком» и выберите iOS или Android."
       ],
       [
-        "Как получить демо?",
-        "Оставьте имя, фамилию и email через кнопку «Запросить демо». Мы сохраним ваш запрос для команды SaqtauAI.",
+        "Где оставить отзыв?",
+        "Напишите нам через раздел «Поддержка»."
       ],
       [
-        "Можно ли стать партнёром?",
-        "Да. Мы открыты к диалогу с клиниками, исследователями и инвесторами. Оставьте запрос на демо, чтобы начать знакомство с проектом.",
-      ],
+        "Как подключить клинику?",
+        "Обратитесь через раздел «Поддержка»: обсудим подключение к Saqtau Dr."
+      ]
     ],
-    ctaTitle: "Забота о себе\nначинается с вас.",
-    ctaBody:
-      "Познакомьтесь с SaqtauAI раньше. Оставьте заявку на демонстрацию приложения.",
-    footer: "Технология с вниманием к человеку.",
-    privacy: "Конфиденциальность",
-    close: "Закрыть",
-    formTitle: "Познакомьтесь с SaqtauAI",
-    formDesc: "Оставьте контакты для запроса демоверсии.",
-    firstName: "Имя",
-    lastName: "Фамилия",
-    email: "Электронная почта",
-    submit: "Отправить запрос",
-    sending: "Отправляем…",
-    consent:
-      "Я согласен на обработку имени, фамилии и email для рассмотрения заявки и связи по поводу демоверсии.",
-    formError: "Не удалось отправить запрос. Попробуйте ещё раз.",
-    invalid: "Проверьте имя, фамилию, email и согласие.",
-    success: "Спасибо! Запрос получен.",
-    successText: "Ваша заявка сохранена для команды SaqtauAI.",
-    done: "Готово",
-    privacyText:
-      "Форма собирает имя, фамилию и email только для рассмотрения запроса демоверсии и связи по нему. Данные сохраняются в базе сайта и не публикуются. Форма не собирает медицинские данные. Доступ к заявкам предназначен для команды SaqtauAI. Чтобы запросить удаление заявки, обратитесь к команде через официальный канал связи проекта. Эта информация относится к форме сайта, а не к обработке данных в мобильном приложении.",
-    menu: "Открыть меню",
-    screen: "Просмотр экрана",
-    allAdvisors: "Все советники",
-    lessAdvisors: "Свернуть",
-    footerNote: "Wellness & research · Не для диагностики",
-    country: [
+    "ctaTitle": "Забота о себе\nначинается с вас.",
+    "ctaBody": "Присоединяйтесь к тестированию SaqtauAI на iOS и Android.",
+    "footer": "Технология с вниманием к человеку.",
+    "privacy": "Конфиденциальность",
+    "close": "Закрыть",
+    "formTitle": "Познакомьтесь с SaqtauAI",
+    "formDesc": "Оставьте контакты для запроса демоверсии.",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "email": "Электронная почта",
+    "submit": "Отправить запрос",
+    "sending": "Отправляем…",
+    "consent": "Я согласен на обработку имени, фамилии и email для рассмотрения заявки и связи по поводу демоверсии.",
+    "formError": "Не удалось отправить запрос. Попробуйте ещё раз.",
+    "invalid": "Проверьте имя, фамилию, email и согласие.",
+    "success": "Спасибо! Запрос получен.",
+    "successText": "Ваша заявка сохранена для команды SaqtauAI.",
+    "done": "Готово",
+    "privacyText": "Форма собирает имя, фамилию и email только для рассмотрения запроса демоверсии и связи по нему. Данные сохраняются в базе сайта и не публикуются. Форма не собирает медицинские данные. Доступ к заявкам предназначен для команды SaqtauAI. Чтобы запросить удаление заявки, обратитесь к команде через официальный канал связи проекта. Эта информация относится к форме сайта, а не к обработке данных в мобильном приложении.",
+    "menu": "Открыть меню",
+    "screen": "Просмотр экрана",
+    "allAdvisors": "Все советники",
+    "lessAdvisors": "Свернуть",
+    "footerNote": "Wellness & research · Не для диагностики",
+    "country": [
       "Казахстан",
       "Канада",
       "Турция",
       "Узбекистан",
       "Китай",
-      "Южная Корея",
+      "Южная Корея"
     ],
+    "clinicTitle": "Если вас наблюдает врач — это тот же SaqtauAI, только с ним на связи",
+    "clinicBody": "Клиника приглашает пациента. После подключения в режиме Clinic доступны лечение, напоминания, чат и запросы врача.",
+    "award": "Призовые и награды",
+    "places": "Первые, вторые и третьи места на мероприятиях",
+    "forClinics": "Для врачей и клиник",
+    "moreBio": "Подробнее об опыте",
+    "awardNote": "Призовые за участие в мероприятиях; отдельно от грантов."
   },
-  en: {
-    nav: ["Technology", "The app", "Our progress", "Team", "Support"],
-    demo: "Become a tester",
-    eyebrow: "HEALTHTECH · BUILT IN ASTANA",
-    hero: ["Closer to yourself.", "Closer to wellbeing."],
-    intro:
-      "Your face tells a story. SaqtauAI turns your smartphone camera into a simple way to check in with your body, every day.",
-    explore: "Explore the app",
-    micro: "No wearables. Just a moment for you.",
-    scan: "Reading your signal",
-    scanSub: "A small check-in. A little more care.",
-    launch: "THE COUNTDOWN TO LAUNCH",
-    launchDate: "20 November 2026 · 14:00, Astana",
-    units: ["days", "hours", "minutes", "seconds"],
-    released: "The planned launch date has arrived",
-    releasedSub: "Ask our team about app availability.",
-    launchCta: "Be among the first",
-    statLabels: [
+  "en": {
+    "nav": [
+      "Technology",
+      "The app",
+      "Our progress",
+      "Team",
+      "Support"
+    ],
+    "demo": "Become a tester",
+    "eyebrow": "HEALTHTECH · BUILT IN ASTANA",
+    "hero": [
+      "Closer to yourself.",
+      "Closer to wellbeing."
+    ],
+    "intro": "Your smartphone camera helps you track daily wellbeing. With Saqtau Dr., your doctor can follow your readings between visits.",
+    "explore": "Explore the app",
+    "micro": "No wearables. Just a moment for you.",
+    "scan": "Reading your signal",
+    "scanSub": "A small check-in. A little more care.",
+    "launch": "THE COUNTDOWN TO LAUNCH",
+    "launchDate": "20 November 2026 · 14:00, Astana",
+    "units": [
+      "days",
+      "hours",
+      "minutes",
+      "seconds"
+    ],
+    "released": "The planned launch date has arrived",
+    "releasedSub": "Ask our team about app availability.",
+    "launchCta": "Be among the first",
+    "statLabels": [
       "clinicians engaged",
       "hospital relationships",
       "records in our own dataset",
-      "countries in the pilot programme",
+      "countries in the pilot programme"
     ],
-    source: "Source: SaqtauAI presentation · Global Clinical Pilots 2026",
-    techTag: "01 / THE TECHNOLOGY",
-    techTitle: "Big possibilities.\nOne camera.",
-    techIntro:
-      "rPPG sees what the eye cannot: tiny changes in skin colour associated with blood flow.",
-    steps: [
+    "source": "Source: SaqtauAI presentation · Global Clinical Pilots 2026",
+    "techTag": "01 / THE TECHNOLOGY",
+    "techTitle": "Big possibilities.\nOne camera.",
+    "techIntro": "rPPG sees what the eye cannot: tiny changes in skin colour associated with blood flow.",
+    "steps": [
       [
         "Look into your camera",
-        "Open the app, find good lighting and follow the on-screen guidance.",
+        "Open the app, find good lighting and follow the on-screen guidance."
       ],
       [
         "Let AI find the signal",
-        "Algorithms analyse subtle colour changes to extract a pulse waveform.",
+        "Algorithms analyse subtle colour changes to extract a pulse waveform."
       ],
       [
         "Get to know yourself",
-        "Explore easy-to-understand signals and follow their changes over time.",
-      ],
+        "Explore easy-to-understand signals and follow their changes over time."
+      ]
     ],
-    metrics: [
+    "metrics": [
       "Heart rate",
       "Heart rate variability",
-      "Respiratory rate · in development",
+      "Respiratory rate · in development"
     ],
-    research: "From signals to evidence",
-    researchBody:
-      "We are developing rPPG and comparing outputs with reference sensors, including Polar H10. Clinical validation is a distinct stage of our product roadmap.",
-    wellness:
-      "For wellness tracking and research. Not a substitute for a clinician, diagnosis or emergency care.",
-    productTag: "02 / THE APP",
-    productTitle: "Your small,\ndaily ritual.",
-    productIntro:
-      "From your first check-in to caring for loved ones. One calm space for it all.",
-    tabs: ["Check-in", "Trends", "AI companion", "Family"],
-    features: [
+    "research": "From signals to evidence",
+    "researchBody": "We are developing rPPG and comparing outputs with reference sensors, including Polar H10. Clinical validation is a distinct stage of our product roadmap.",
+    "wellness": "For wellness tracking and research. Not a substitute for a clinician, diagnosis or emergency care.",
+    "productTag": "02 / THE APP",
+    "productTitle": "Your small,\ndaily ritual.",
+    "productIntro": "From your first check-in to caring for loved ones. One calm space for it all.",
+    "tabs": [
+      "Check-in",
+      "Trends",
+      "AI companion",
+      "Family"
+    ],
+    "features": [
       [
         "A moment for you",
         "A guided face scan and a clear picture of your wellbeing. Start with a simple daily check-in.",
         [
           "Guided scanning",
           "Your results in one place",
-          "A history of your check-ins",
-        ],
+          "A history of your check-ins"
+        ]
       ],
       [
         "More than a number",
         "See how your signals change over time and get to know your everyday rhythm.",
-        ["Clear charts", "7- and 30-day history", "Daily observations"],
+        [
+          "Clear charts",
+          "7- and 30-day history",
+          "Daily observations"
+        ]
       ],
       [
         "Space for a conversation",
@@ -270,18 +364,22 @@ export const copy = {
         [
           "Text and voice",
           "Reflection prompts",
-          "A shortcut to your next check-in",
-        ],
+          "A shortcut to your next check-in"
+        ]
       ],
       [
         "Bring care closer",
         "Invite loved ones into your family space and manage access settings.",
-        ["Invitation links", "A shared family space", "Permission controls"],
-      ],
+        [
+          "Invitation links",
+          "A shared family space",
+          "Permission controls"
+        ]
+      ]
     ],
-    screenNote: "App design previews. Values shown are illustrative.",
-    gallery: "A closer look at the app",
-    galleryItems: [
+    "screenNote": "App design previews. Values shown are illustrative.",
+    "gallery": "A closer look at the app",
+    "galleryItems": [
       "Welcome",
       "Home",
       "Check-in",
@@ -291,162 +389,180 @@ export const copy = {
       "Family",
       "Invite",
       "Notifications",
-      "Settings",
+      "Settings"
     ],
-    tractionTag: "03 / OUR PROGRESS",
-    tractionTitle: "From Astana.\nThinking globally.",
-    tractionIntro:
-      "Working with clinicians and researchers to build technology worthy of your trust.",
-    pilots: "Our clinical pilot geography",
-    pilotNote:
-      "Organisations presented in Global Clinical Pilots 2026. Programme participation is not medical certification of the product.",
-    funding: "Support that\nmoves us forward.",
-    grants: "Grant funding",
-    progress: "Funding in progress",
-    progressNote: "Not included in secured funding",
-    partners: "Clinical & strategic ecosystem",
-    teamTag: "04 / THE TEAM",
-    teamTitle: "The people behind the signal.",
-    teamIntro:
-      "Entrepreneurial thinking. Medical expertise. One shared goal: making everyday care more accessible.",
-    founder: "Founder & CEO",
-    cofounder: "Co-founder",
-    founderBio:
-      "Astana IT University College · $10k Oylab Accelerator winner and Enactus Kazakhstan 2026 finalist.",
-    cofounderBio:
-      "New York University Shanghai · entrepreneur and startup enthusiast.",
-    advisors: "Scientific & medical advisors",
-    advisorNote: "Team and advisors as listed in the project presentation.",
-    faqTag: "A FEW MORE ANSWERS",
-    faqTitle: "It starts with\na good question.",
-    faqs: [
+    "tractionTag": "04 / OUR PROGRESS",
+    "tractionTitle": "From Astana.\nThinking globally.",
+    "tractionIntro": "Working with clinicians and researchers to build technology worthy of your trust.",
+    "pilots": "Our clinical pilot geography",
+    "pilotNote": "Organisations presented in Global Clinical Pilots 2026. Programme participation is not medical certification of the product.",
+    "funding": "Support that\nmoves us forward.",
+    "grants": "Grant funding",
+    "progress": "Funding in progress",
+    "progressNote": "Not included in secured funding",
+    "partners": "Clinical & strategic ecosystem",
+    "teamTag": "05 / THE TEAM",
+    "teamTitle": "The people behind the signal.",
+    "teamIntro": "Entrepreneurial thinking. Medical expertise. One shared goal: making everyday care more accessible.",
+    "founder": "Founder & CEO",
+    "cofounder": "Co-founder",
+    "founderBio": "Astana IT University College · $10k Oylab Accelerator winner and Enactus Kazakhstan 2026 finalist.",
+    "cofounderBio": "New York University Shanghai · entrepreneur and startup enthusiast.",
+    "advisors": "Scientific & medical advisors",
+    "advisorNote": "Team and advisors as listed in the project presentation.",
+    "faqTag": "A FEW MORE ANSWERS",
+    "faqTitle": "It starts with\na good question.",
+    "faqs": [
       [
         "Do I need a wearable?",
-        "Camera check-ins use your smartphone camera. No additional wearable is required. Signal quality depends on lighting, movement and camera conditions.",
+        "Camera check-ins use your smartphone camera. No additional wearable is required. Signal quality depends on lighting, movement and camera conditions."
       ],
       [
         "Is this a medical diagnosis?",
-        "No. The current product is for wellness tracking and research. It does not diagnose or detect diseases and does not replace a clinician.",
+        "No. The current product is for wellness tracking and research. It does not diagnose or detect diseases and does not replace a clinician."
       ],
       [
-        "When is the app launching?",
-        "Our planned launch is 20 November 2026 at 14:00 Astana time (UTC+5). App Store and Google Play availability is subject to store review.",
+        "How do I get started?",
+        "Select “Become a tester” and choose iOS or Android."
       ],
       [
-        "How can I get a demo?",
-        "Leave your first name, last name and email using “Request a demo”. Your request will be saved for the SaqtauAI team.",
+        "Where can I share feedback?",
+        "Contact us through the Support page."
       ],
       [
-        "Can we become a partner?",
-        "We welcome conversations with clinics, researchers and investors. Request a demo to start getting to know the project.",
-      ],
+        "How can a clinic join?",
+        "Contact us through Support to discuss Saqtau Dr. onboarding."
+      ]
     ],
-    ctaTitle: "Better care\nstarts with you.",
-    ctaBody: "Get to know SaqtauAI early. Request a demonstration of the app.",
-    footer: "Technology with a human heartbeat.",
-    privacy: "Privacy",
-    close: "Close",
-    formTitle: "Meet SaqtauAI",
-    formDesc: "Leave your details to request a demo.",
-    firstName: "First name",
-    lastName: "Last name",
-    email: "Email address",
-    submit: "Send request",
-    sending: "Sending…",
-    consent:
-      "I agree to the processing of my first name, last name and email to review this request and contact me about the demo.",
-    formError: "We could not send your request. Please try again.",
-    invalid: "Check your name, email and consent.",
-    success: "Thank you! Request received.",
-    successText: "Your request has been saved for the SaqtauAI team.",
-    done: "Done",
-    privacyText:
-      "This form collects your first name, last name and email only to review your demo request and contact you about it. Details are stored in the website database and are not published. The form does not collect health data. Access to requests is intended for the SaqtauAI team. To request deletion, contact the team through the project’s official contact channel. This notice covers the website form, not data processing in the mobile app.",
-    menu: "Open menu",
-    screen: "Screen preview",
-    allAdvisors: "All advisors",
-    lessAdvisors: "Show less",
-    footerNote: "Wellness & research · Not for diagnosis",
-    country: [
+    "ctaTitle": "Better care\nstarts with you.",
+    "ctaBody": "Join SaqtauAI testing on iOS and Android.",
+    "footer": "Technology with a human heartbeat.",
+    "privacy": "Privacy",
+    "close": "Close",
+    "formTitle": "Meet SaqtauAI",
+    "formDesc": "Leave your details to request a demo.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email address",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "consent": "I agree to the processing of my first name, last name and email to review this request and contact me about the demo.",
+    "formError": "We could not send your request. Please try again.",
+    "invalid": "Check your name, email and consent.",
+    "success": "Thank you! Request received.",
+    "successText": "Your request has been saved for the SaqtauAI team.",
+    "done": "Done",
+    "privacyText": "This form collects your first name, last name and email only to review your demo request and contact you about it. Details are stored in the website database and are not published. The form does not collect health data. Access to requests is intended for the SaqtauAI team. To request deletion, contact the team through the project’s official contact channel. This notice covers the website form, not data processing in the mobile app.",
+    "menu": "Open menu",
+    "screen": "Screen preview",
+    "allAdvisors": "All advisors",
+    "lessAdvisors": "Show less",
+    "footerNote": "Wellness & research · Not for diagnosis",
+    "country": [
       "Kazakhstan",
       "Canada",
       "Turkey",
       "Uzbekistan",
       "China",
-      "South Korea",
+      "South Korea"
     ],
+    "clinicTitle": "The same SaqtauAI, connected to your doctor",
+    "clinicBody": "Your clinic invites you. Clinic mode brings treatment, reminders, messages and scan requests into the app.",
+    "award": "Competition winnings",
+    "places": "First, second and third places at events",
+    "forClinics": "For doctors and clinics",
+    "moreBio": "More about their experience",
+    "awardNote": "Competition winnings, reported separately from grants."
   },
-  kk: {
-    nav: ["Технология", "Қосымша", "Даму", "Команда", "Қолдау"],
-    demo: "Тестілеуге қосылу",
-    eyebrow: "HEALTHTECH · АСТАНАДА ЖАСАЛҒАН",
-    hero: ["Өзіңізге жақын.", "Саулыққа жақын."],
-    intro:
-      "Жүзіңіз көп нәрсені айтады. SaqtauAI смартфон камерасын ағзаңыздың күйін күн сайын бақылауға арналған құралға айналдырады.",
-    explore: "Қосымшамен танысу",
-    micro: "Тағылатын құрылғысыз. Өзіңізге көңіл бөліңіз.",
-    scan: "Сигнал оқылуда",
-    scanSub: "Шағын check-in. Үлкен қамқорлық.",
-    launch: "ҚОСЫМШАНЫҢ ІСКЕ ҚОСЫЛУЫНА ДЕЙІН",
-    launchDate: "20 Қараша 2026 · 14:00, Астана",
-    units: ["күн", "сағат", "минут", "секунд"],
-    released: "Жоспарланған іске қосу күні келді",
-    releasedSub: "Қосымшаның қолжетімділігін командадан біліңіз.",
-    launchCta: "Алғашқылардың бірі болыңыз",
-    statLabels: [
+  "kk": {
+    "nav": [
+      "Технология",
+      "Қосымша",
+      "Даму",
+      "Команда",
+      "Қолдау"
+    ],
+    "demo": "Тестілеуге қосылу",
+    "eyebrow": "HEALTHTECH · АСТАНАДА ЖАСАЛҒАН",
+    "hero": [
+      "Өзіңізге жақын.",
+      "Денсаулыққа жақын."
+    ],
+    "intro": "Смартфон камерасы арқылы күнделікті жағдайыңызды бақылаңыз. Saqtau Dr. дәрігерге қабылдаулар арасындағы көрсеткіштерді көруге көмектеседі.",
+    "explore": "Қосымшамен танысу",
+    "micro": "Тағылатын құрылғысыз. Өзіңізге көңіл бөліңіз.",
+    "scan": "Сигнал оқылуда",
+    "scanSub": "Шағын check-in. Үлкен қамқорлық.",
+    "launch": "ҚОСЫМШАНЫҢ ІСКЕ ҚОСЫЛУЫНА ДЕЙІН",
+    "launchDate": "20 Қараша 2026 · 14:00, Астана",
+    "units": [
+      "күн",
+      "сағат",
+      "минут",
+      "секунд"
+    ],
+    "released": "Жоспарланған іске қосу күні келді",
+    "releasedSub": "Қосымшаның қолжетімділігін командадан біліңіз.",
+    "launchCta": "Алғашқылардың бірі болыңыз",
+    "statLabels": [
       "дәрігер қатысуда",
       "клиникалармен байланыс",
       "өз деректер жиынындағы жазба",
-      "пилот бағдарламасындағы ел",
+      "пилот бағдарламасындағы ел"
     ],
-    source: "Дереккөз: SaqtauAI презентациясы · Global Clinical Pilots 2026",
-    techTag: "01 / ТЕХНОЛОГИЯ",
-    techTitle: "Үлкен мүмкіндіктер.\nБір камера.",
-    techIntro:
-      "rPPG көзге көрінбейтінді байқайды: қан ағымына байланысты тері түсінің өте ұсақ өзгерістерін.",
-    steps: [
+    "source": "Дереккөз: SaqtauAI презентациясы · Global Clinical Pilots 2026",
+    "techTag": "01 / ТЕХНОЛОГИЯ",
+    "techTitle": "Үлкен мүмкіндіктер.\nБір камера.",
+    "techIntro": "rPPG көзге көрінбейтінді байқайды: қан ағымына байланысты тері түсінің өте ұсақ өзгерістерін.",
+    "steps": [
       [
         "Камераға қараңыз",
-        "Қосымшаны ашып, жақсы жарықтандырылған жерде экрандағы нұсқауларды орындаңыз.",
+        "Қосымшаны ашып, жақсы жарықтандырылған жерде экрандағы нұсқауларды орындаңыз."
       ],
       [
         "AI сигналды талдайды",
-        "Алгоритм тері түсінің өзгерістерін талдап, пульстік толқынды бөліп алады.",
+        "Алгоритм тері түсінің өзгерістерін талдап, пульстік толқынды бөліп алады."
       ],
       [
         "Өзіңізді жақсырақ таныңыз",
-        "Көрсеткіштер мен олардың уақыт бойынша өзгерістерін түсінікті интерфейсте бақылаңыз.",
-      ],
+        "Көрсеткіштер мен олардың уақыт бойынша өзгерістерін түсінікті интерфейсте бақылаңыз."
+      ]
     ],
-    metrics: [
+    "metrics": [
       "Жүрек соғу жиілігі",
       "Жүрек ырғағының вариабельдігі",
-      "Тыныс алу жиілігі · әзірленуде",
+      "Тыныс алу жиілігі · әзірленуде"
     ],
-    research: "Сигналдан — дәлелге",
-    researchBody:
-      "Біз rPPG технологиясын дамытып, нәтижелерді Polar H10 сияқты эталондық датчиктермен салыстырамыз. Клиникалық валидация — өнім дамуының жеке кезеңі.",
-    wellness:
-      "Өзін-өзі сезінуді бақылау және зерттеу үшін. Дәрігерді, диагностиканы немесе жедел көмекті алмастырмайды.",
-    productTag: "02 / ҚОСЫМША",
-    productTitle: "Күн сайынғы\nшағын әдетіңіз.",
-    productIntro:
-      "Алғашқы check-in-нен жақындарыңызға қамқорлыққа дейін — бәрі бір тыныш кеңістікте.",
-    tabs: ["Check-in", "Динамика", "AI-көмекші", "Отбасы"],
-    features: [
+    "research": "Сигналдан — дәлелге",
+    "researchBody": "Біз rPPG технологиясын дамытып, нәтижелерді Polar H10 сияқты эталондық датчиктермен салыстырамыз. Клиникалық валидация — өнім дамуының жеке кезеңі.",
+    "wellness": "Өзін-өзі сезінуді бақылау және зерттеу үшін. Дәрігерді, диагностиканы немесе жедел көмекті алмастырмайды.",
+    "productTag": "02 / ҚОСЫМША",
+    "productTitle": "Күн сайынғы\nшағын әдетіңіз.",
+    "productIntro": "Алғашқы check-in-нен жақындарыңызға қамқорлыққа дейін — бәрі бір тыныш кеңістікте.",
+    "tabs": [
+      "Check-in",
+      "Динамика",
+      "AI-көмекші",
+      "Отбасы"
+    ],
+    "features": [
       [
         "Өзіңізге бір минут",
         "Бетті кезең-кезеңімен сканерлеу және күйіңізді түсінікті көрсету. Күнделікті қарапайым check-in-нен бастаңыз.",
         [
           "Сканерлеу кезіндегі нұсқаулар",
           "Нәтижелер бір жерде",
-          "Check-in тарихы",
-        ],
+          "Check-in тарихы"
+        ]
       ],
       [
         "Сандардан да көп",
         "Көрсеткіштердің уақыт бойынша қалай өзгеретінін бақылап, күнделікті ырғағыңызды түсініңіз.",
-        ["Көрнекі графиктер", "7 және 30 күндік тарих", "Күнделікті бақылау"],
+        [
+          "Көрнекі графиктер",
+          "7 және 30 күндік тарих",
+          "Күнделікті бақылау"
+        ]
       ],
       [
         "Әңгімеге арналған кеңістік",
@@ -454,19 +570,22 @@ export const copy = {
         [
           "Мәтін және дауыс",
           "Рефлексияға арналған сұрақтар",
-          "Check-in-ге жылдам өту",
-        ],
+          "Check-in-ге жылдам өту"
+        ]
       ],
       [
         "Қамқорлық жақындайды",
         "Жақындарыңызды отбасылық кеңістікке шақырып, қолжетімділікті басқарыңыз.",
-        ["Сілтеме арқылы шақыру", "Отбасылық кеңістік", "Рұқсаттарды басқару"],
-      ],
+        [
+          "Сілтеме арқылы шақыру",
+          "Отбасылық кеңістік",
+          "Рұқсаттарды басқару"
+        ]
+      ]
     ],
-    screenNote:
-      "Қосымша дизайнының экрандары. Макеттердегі көрсеткіштер — мысал.",
-    gallery: "Қосымшаны жақынырақ қараңыз",
-    galleryItems: [
+    "screenNote": "Қосымша дизайнының экрандары. Макеттердегі көрсеткіштер — мысал.",
+    "gallery": "Қосымшаны жақынырақ қараңыз",
+    "galleryItems": [
       "Бастау",
       "Басты экран",
       "Check-in",
@@ -476,116 +595,126 @@ export const copy = {
       "Отбасы",
       "Шақыру",
       "Хабарламалар",
-      "Баптаулар",
+      "Баптаулар"
     ],
-    tractionTag: "03 / ДАМУ",
-    tractionTitle: "Астанадан.\nӘлемдік көзқараспен.",
-    tractionIntro:
-      "Дәрігерлермен және зерттеушілермен ынтымақтастық сенімді технология жасауға көмектеседі.",
-    pilots: "Клиникалық пилоттар географиясы",
-    pilotNote:
-      "Global Clinical Pilots 2026 бағдарламасында көрсетілген ұйымдар. Қатысу өнімнің медициналық сертификаты бар дегенді білдірмейді.",
-    funding: "Алға жетелейтін\nқолдау.",
-    grants: "Гранттық қаржыландыру",
-    progress: "Тартылу үстіндегі қаржы",
-    progressNote: "Алынған қаржыландыруға кірмейді",
-    partners: "Клиникалық және стратегиялық экожүйе",
-    teamTag: "04 / КОМАНДА",
-    teamTitle: "Технология артындағы адамдар.",
-    teamIntro:
-      "Кәсіпкерлік көзқарас. Медициналық тәжірибе. Ортақ мақсат — өзіңізге қамқорлықты қолжетімді ету.",
-    founder: "Негізін қалаушы және CEO",
-    cofounder: "Бірлескен негізін қалаушы",
-    founderBio:
-      "Astana IT University College · Oylab Accelerator жеңімпазы ($10k), Enactus Kazakhstan 2026 финалисі.",
-    cofounderBio:
-      "New York University Shanghai · кәсіпкер және стартап энтузиасы.",
-    advisors: "Ғылыми және медициналық кеңесшілер",
-    advisorNote:
-      "Команда мен кеңесшілер жоба презентациясына сәйкес көрсетілген.",
-    faqTag: "ТАҒЫ БІРНЕШЕ ЖАУАП",
-    faqTitle: "Бәрі жақсы\nсұрақтан басталады.",
-    faqs: [
+    "tractionTag": "04 / ДАМУ",
+    "tractionTitle": "Астанадан.\nӘлемдік көзқараспен.",
+    "tractionIntro": "Дәрігерлермен және зерттеушілермен ынтымақтастық сенімді технология жасауға көмектеседі.",
+    "pilots": "Клиникалық пилоттар географиясы",
+    "pilotNote": "Global Clinical Pilots 2026 бағдарламасында көрсетілген ұйымдар. Қатысу өнімнің медициналық сертификаты бар дегенді білдірмейді.",
+    "funding": "Алға жетелейтін\nқолдау.",
+    "grants": "Гранттық қаржыландыру",
+    "progress": "Тартылу үстіндегі қаржы",
+    "progressNote": "Алынған қаржыландыруға кірмейді",
+    "partners": "Клиникалық және стратегиялық экожүйе",
+    "teamTag": "05 / КОМАНДА",
+    "teamTitle": "Технология артындағы адамдар.",
+    "teamIntro": "Кәсіпкерлік көзқарас. Медициналық тәжірибе. Ортақ мақсат — өзіңізге қамқорлықты қолжетімді ету.",
+    "founder": "Негізін қалаушы және CEO",
+    "cofounder": "Бірлескен негізін қалаушы",
+    "founderBio": "Astana IT University College · Oylab Accelerator жеңімпазы ($10k), Enactus Kazakhstan 2026 финалисі.",
+    "cofounderBio": "New York University Shanghai · кәсіпкер және стартап энтузиасы.",
+    "advisors": "Ғылыми және медициналық кеңесшілер",
+    "advisorNote": "Команда мен кеңесшілер жоба презентациясына сәйкес көрсетілген.",
+    "faqTag": "ТАҒЫ БІРНЕШЕ ЖАУАП",
+    "faqTitle": "Бәрі жақсы\nсұрақтан басталады.",
+    "faqs": [
       [
         "Сағат немесе датчик керек пе?",
-        "Camera check-in смартфон камерасын қолданады. Қосымша тағылатын құрылғы қажет емес. Сигнал сапасы жарыққа, қозғалысқа және камераға байланысты.",
+        "Camera check-in смартфон камерасын қолданады. Қосымша тағылатын құрылғы қажет емес. Сигнал сапасы жарыққа, қозғалысқа және камераға байланысты."
       ],
       [
         "Бұл медициналық диагностика ма?",
-        "Жоқ. Қазіргі нұсқа күйді бақылау және зерттеу үшін арналған. Ол диагноз қоймайды, ауруларды анықтамайды және дәрігерді алмастырмайды.",
+        "Жоқ. Қазіргі нұсқа күйді бақылау және зерттеу үшін арналған. Ол диагноз қоймайды, ауруларды анықтамайды және дәрігерді алмастырмайды."
       ],
       [
-        "Қосымша қашан шығады?",
-        "Жоспарланған күн — 2026 жылғы 20 Қараша, Астана уақытымен 14:00 (UTC+5). App Store мен Google Play-дегі қолжетімділік дүкен тексеруіне байланысты.",
+        "Қалай бастауға болады?",
+        "«Тестілеуші болу» түймесін басып, iOS немесе Android таңдаңыз."
       ],
       [
-        "Демоны қалай алуға болады?",
-        "«Демо сұрату» арқылы аты-жөніңізді және email қалдырыңыз. Сұрауыңыз SaqtauAI командасы үшін сақталады.",
+        "Пікірді қайда жіберуге болады?",
+        "«Қолдау» бөлімі арқылы бізге жазыңыз."
       ],
       [
-        "Серіктес болуға бола ма?",
-        "Иә. Клиникалармен, зерттеушілермен және инвесторлармен диалогқа ашықпыз. Жобамен танысу үшін демо сұрауын жіберіңіз.",
-      ],
+        "Клиниканы қалай қосуға болады?",
+        "Saqtau Dr. жүйесіне қосылуды талқылау үшін «Қолдау» бөліміне жазыңыз."
+      ]
     ],
-    ctaTitle: "Өзіңізге қамқорлық\nсізден басталады.",
-    ctaBody:
-      "SaqtauAI-мен ертерек танысыңыз. Қосымша демонстрациясына өтінім қалдырыңыз.",
-    footer: "Адамға көңіл бөлетін технология.",
-    privacy: "Құпиялылық",
-    close: "Жабу",
-    formTitle: "SaqtauAI-мен танысыңыз",
-    formDesc: "Демо сұрату үшін байланыс деректерін қалдырыңыз.",
-    firstName: "Аты",
-    lastName: "Тегі",
-    email: "Электрондық пошта",
-    submit: "Сұрау жіберу",
-    sending: "Жіберілуде…",
-    consent:
-      "Өтінімді қарастыру және демо туралы байланысу үшін атымды, тегімді және email-ді өңдеуге келісемін.",
-    formError: "Сұрау жіберілмеді. Қайта көріңіз.",
-    invalid: "Аты-жөніңізді, email және келісімді тексеріңіз.",
-    success: "Рақмет! Сұрау қабылданды.",
-    successText: "Өтініміңіз SaqtauAI командасы үшін сақталды.",
-    done: "Дайын",
-    privacyText:
-      "Бұл форма атыңызды, тегіңізді және email-ді тек демо сұрауын қарастыру және онымен байланысты хабарласу үшін жинайды. Деректер сайт базасында сақталады және жарияланбайды. Форма медициналық деректерді жинамайды. Өтінімдерге қолжетімділік SaqtauAI командасына арналған. Өтінімді жою үшін жобаның ресми байланыс арнасы арқылы командаға хабарласыңыз. Бұл хабарлама мобильді қосымшаға емес, сайт формасына қатысты.",
-    menu: "Мәзірді ашу",
-    screen: "Экранды қарау",
-    allAdvisors: "Барлық кеңесшілер",
-    lessAdvisors: "Жию",
-    footerNote: "Wellness & research · Диагностика үшін емес",
-    country: [
+    "ctaTitle": "Өзіңізге қамқорлық\nсізден басталады.",
+    "ctaBody": "iOS және Android жүйелерінде SaqtauAI тестілеуіне қосылыңыз.",
+    "footer": "Адамға көңіл бөлетін технология.",
+    "privacy": "Құпиялылық",
+    "close": "Жабу",
+    "formTitle": "SaqtauAI-мен танысыңыз",
+    "formDesc": "Демо сұрату үшін байланыс деректерін қалдырыңыз.",
+    "firstName": "Аты",
+    "lastName": "Тегі",
+    "email": "Электрондық пошта",
+    "submit": "Сұрау жіберу",
+    "sending": "Жіберілуде…",
+    "consent": "Өтінімді қарастыру және демо туралы байланысу үшін атымды, тегімді және email-ді өңдеуге келісемін.",
+    "formError": "Сұрау жіберілмеді. Қайта көріңіз.",
+    "invalid": "Аты-жөніңізді, email және келісімді тексеріңіз.",
+    "success": "Рақмет! Сұрау қабылданды.",
+    "successText": "Өтініміңіз SaqtauAI командасы үшін сақталды.",
+    "done": "Дайын",
+    "privacyText": "Бұл форма атыңызды, тегіңізді және email-ді тек демо сұрауын қарастыру және онымен байланысты хабарласу үшін жинайды. Деректер сайт базасында сақталады және жарияланбайды. Форма медициналық деректерді жинамайды. Өтінімдерге қолжетімділік SaqtauAI командасына арналған. Өтінімді жою үшін жобаның ресми байланыс арнасы арқылы командаға хабарласыңыз. Бұл хабарлама мобильді қосымшаға емес, сайт формасына қатысты.",
+    "menu": "Мәзірді ашу",
+    "screen": "Экранды қарау",
+    "allAdvisors": "Барлық кеңесшілер",
+    "lessAdvisors": "Жию",
+    "footerNote": "Wellness & research · Диагностика үшін емес",
+    "country": [
       "Қазақстан",
       "Канада",
       "Түркия",
       "Өзбекстан",
       "Қытай",
-      "Оңтүстік Корея",
+      "Оңтүстік Корея"
     ],
-  },
+    "clinicTitle": "Сол SaqtauAI — енді дәрігеріңізбен байланыста",
+    "clinicBody": "Клиника шақырғаннан кейін Clinic режимінде емдеу, еске салулар, чат және дәрігер сұраулары қолжетімді.",
+    "award": "Жүлделер",
+    "places": "Іс-шаралардағы бірінші, екінші және үшінші орындар",
+    "forClinics": "Дәрігерлер мен клиникаларға",
+    "moreBio": "Тәжірибесі туралы толығырақ",
+    "awardNote": "Іс-шаралардан алынған жүлделер, гранттардан бөлек көрсетілген."
+  }
 };
+
 export const pilots = [
-  ["Astana", "Astana Medical University", "51°10′ N · 71°26′ E"],
-  ["Toronto", "Toronto Cardiac Clinic", "43°39′ N · 79°23′ W"],
-  ["Istanbul", "Siyami Ersek", "41°00′ N · 28°58′ E"],
-  ["Tashkent", "Hayat Medical & Gatling-Med", "41°18′ N · 69°14′ E"],
-  ["Zhuhai", "Qianshan Community Healthcare Center", "Xiangzhou District"],
-  ["Sejong", "Sejong Heart Hospital", "36°28′ N · 127°17′ E"],
+  [
+    "Astana",
+    "Astana Medical University",
+    "51°10′ N · 71°26′ E"
+  ],
+  [
+    "Toronto",
+    "Toronto Cardiac Clinic",
+    "43°39′ N · 79°23′ W"
+  ],
+  [
+    "Istanbul",
+    "Siyami Ersek",
+    "41°00′ N · 28°58′ E"
+  ],
+  [
+    "Tashkent",
+    "Hayat Medical & Gatling-Med",
+    "41°18′ N · 69°14′ E"
+  ],
+  [
+    "Zhuhai",
+    "Qianshan Community Healthcare Center",
+    "Xiangzhou District"
+  ],
+  [
+    "Sejong",
+    "Sejong Heart Hospital",
+    "36°28′ N · 127°17′ E"
+  ]
 ];
-export const advisors = [
-  ["Assylzhan Abdullaev", "CortexAI", "Project mentor"],
-  ["Hyung-Jin Yoon", "Seoul National University", "Scientific advisor"],
-  ["Shynar Akhmetova", "JanaMen", "Medical advisor"],
-  ["Roger D. Kamm", "MIT", "Technical advisor"],
-  ["Jae-Woong Jeong", "KAIST", "Technical advisor"],
-  ["Togzhan Kozhaly", "MedHub HAQ", "Strategic advisor"],
-  ["Wenhao Zhang", "Shanghai Jiao Tong University", "Technical advisor"],
-  ["Yiming Qin", "Tsinghua University", "Technical advisor"],
-  ["Srinivasa Bolla", "Nazarbayev University", "Academic advisor"],
-  ["Daniele Tosi", "Nazarbayev University", "Strategic advisor"],
-  ["Michael Snyder", "Stanford University", "Scientific advisor"],
-  ["Asiya Dauletkhanova", "Astana Medical University", "Strategic advisor"],
-];
+
 export const screens = [
   "welcome",
   "home",
@@ -596,9 +725,5 @@ export const screens = [
   "family",
   "invite",
   "notifications",
-  "settings",
+  "settings"
 ];
-
-Object.assign(copy.ru, { hero: ["Ближе к себе.", "Ближе к здоровью."], intro: "Камера смартфона — для ежедневного наблюдения за состоянием организма. А с Saqtau Dr. ваш врач видит показатели между приёмами.", productTitle: "Ваш маленький ежедневный ритуал.", clinicTitle: "Если вас наблюдает врач — это тот же SaqtauAI, только с ним на связи", clinicBody: "Клиника приглашает пациента. После подключения в режиме Clinic доступны лечение, напоминания, чат и запросы врача.", award: "Призовые и награды", places: "Первые, вторые и третьи места на мероприятиях" });
-Object.assign(copy.en, { hero: ["Closer to yourself.", "Closer to wellbeing."], intro: "Your smartphone camera helps you track daily wellbeing. With Saqtau Dr., your doctor can follow your readings between visits.", productTitle: "Your small daily ritual.", clinicTitle: "The same SaqtauAI, connected to your doctor", clinicBody: "Your clinic invites you. Clinic mode brings treatment, reminders, messages and scan requests into the app.", award: "Competition winnings", places: "First, second and third places at events" });
-Object.assign(copy.kk, { hero: ["Өзіңізге жақын.", "Денсаулыққа жақын."], intro: "Смартфон камерасы арқылы күнделікті жағдайыңызды бақылаңыз. Saqtau Dr. дәрігерге қабылдаулар арасындағы көрсеткіштерді көруге көмектеседі.", productTitle: "Күнделікті шағын әдетіңіз.", clinicTitle: "Сол SaqtauAI — енді дәрігеріңізбен байланыста", clinicBody: "Клиника шақырғаннан кейін Clinic режимінде емдеу, еске салулар, чат және дәрігер сұраулары қолжетімді.", award: "Жүлделер", places: "Іс-шаралардағы бірінші, екінші және үшінші орындар" });

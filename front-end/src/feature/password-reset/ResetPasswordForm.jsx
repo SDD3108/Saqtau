@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import Link from 'next/link';
 import { Check, Eye, EyeOff, LockKeyhole, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { copy, languages } from './copy';
 import { isResetToken, validatePassword } from './validation';
@@ -59,10 +60,10 @@ export default function ResetPasswordForm({ token, initialLanguage = 'ru' }) {
   return (
     <main className="flex min-h-svh flex-col bg-[#090910] bg-[radial-gradient(ellipse_at_50%_10%,#24173680,transparent_60%)] px-6 pt-8 pb-5 text-[#f5f3fa] max-[480px]:px-4 max-[480px]:py-5 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-[#c6a2ff] [&_a:focus-visible]:outline-offset-4! [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-[#c6a2ff] [&_button:focus-visible]:outline-offset-4! [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-[#c6a2ff] [&_input:focus-visible]:outline-offset-4!" lang={language}>
       <header className="mx-auto mb-12 flex w-full max-w-[1080px] items-center justify-between gap-5 max-[480px]:mb-[30px] max-[480px]:gap-2.5">
-        <a href="/" className="inline-flex items-center gap-2.5 text-[23px] font-bold tracking-[-0.7px] text-inherit no-underline max-[480px]:gap-[7px] max-[480px]:text-[20px]" aria-label="Saqtau AI">
+        <Link href="/" className="inline-flex items-center gap-2.5 text-[23px] font-bold tracking-[-0.7px] text-inherit no-underline max-[480px]:gap-[7px] max-[480px]:text-[20px]" aria-label="Saqtau AI">
           <img className="size-[38px] object-contain max-[480px]:size-[30px]" src="/logo.svg" width="38" height="38" alt="" />
           <span>Saqtau <span className="text-[#c6a2ff]">AI</span></span>
-        </a>
+        </Link>
         <nav className="flex gap-[3px] rounded-[14px] border border-[#ffffff18] p-1" aria-label={t.language}>
           {Object.entries(languages).map(([code, name]) => (
             <button className="rounded-[10px] border-0 bg-transparent px-2.5 py-[7px] text-xs font-semibold text-[#a3a0b1] aria-pressed:bg-[#282236] aria-pressed:text-[#e5d2ff] max-[480px]:px-2 max-[480px]:py-1.5" key={code} type="button" lang={code} aria-label={name} aria-pressed={language === code}
@@ -113,7 +114,7 @@ export default function ResetPasswordForm({ token, initialLanguage = 'ru' }) {
           </form>
         )}
         {!success && !invalid ? <p className="m-0 mt-[22px] flex items-start gap-2 text-xs leading-[1.6] text-[#a3a0b1]"><ShieldCheck className="mt-0.5 shrink-0" size={17} aria-hidden="true" />{t.footer}</p> : null}
-        <div className="mt-[26px] flex flex-wrap justify-between gap-3 border-t border-[#ffffff12] pt-5 text-[13px] [&_a]:text-[#b8b1c5]! [&_a]:no-underline [&_a:hover]:text-[#e5d2ff]! [&_a:hover]:underline!"><a href="/">{t.home}</a><a href={`/support?lang=${language}`}>{t.support}</a></div>
+        <div className="mt-[26px] flex flex-wrap justify-between gap-3 border-t border-[#ffffff12] pt-5 text-[13px] [&_a]:text-[#b8b1c5]! [&_a]:no-underline [&_a:hover]:text-[#e5d2ff]! [&_a:hover]:underline!"><Link href="/">{t.home}</Link><Link href={`/support?lang=${language}`}>{t.support}</Link></div>
       </section>
       <footer className="pt-9 text-center text-xs text-[#777181]">Saqtau AI</footer>
     </main>

@@ -5,7 +5,7 @@ import { privacyHref } from "@/src/feature/Privacy/links";
 import { ArrowUpRight } from "lucide-react";
 import Logo from "@/src/components/Logo/Logo";
 
-const navIds = ["technology", "app", "progress", "team", "contact"];
+import { siteNavigation } from "@/src/utils/navigation";
 
 export default function Footer({ c, locale = "ru" }) {
   return (
@@ -17,8 +17,8 @@ export default function Footer({ c, locale = "ru" }) {
         </div>
 
         <nav>
-          {c.nav.map((label, i) => (
-            <a key={navIds[i]} href={navIds[i] == "contact" ? "/support" : `#${navIds[i]}`}>
+          {siteNavigation(c).map(({ id, href, label }) => (
+            <a key={id} href={href}>
               {label}
             </a>
           ))}
@@ -39,7 +39,10 @@ export default function Footer({ c, locale = "ru" }) {
 
         <span>Astana, Kazakhstan · {c.footerNote}</span>
 
-        <Link href={privacyHref(locale)} className="inline-flex items-center gap-2">
+        <Link
+          href={privacyHref(locale)}
+          className="inline-flex items-center gap-2"
+        >
           {c.privacy}
           <ArrowUpRight size={14} />
         </Link>

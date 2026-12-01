@@ -2,7 +2,6 @@
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/src/ui/button";
-import { useSiteStore } from "@/src/store/DemoStore/demoStore";
 const text = {
   ru: [
     "Пациент дома. Врач рядом.",
@@ -131,7 +130,6 @@ export default function DoctorSection() {
   const { i18n } = useTranslation();
   const t = text[i18n.language] || text.ru;
   const d = details[i18n.language] || details.ru;
-  const open = useSiteStore((s) => s.setDemoOpen);
   return (
     <section id="saqtau-dr" className="section wrap dr-section">
       <p className="eyebrow">03 / SAQTAU DR.</p>
