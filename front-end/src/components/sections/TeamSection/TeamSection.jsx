@@ -140,9 +140,8 @@ const members = [
 ];
 export default function TeamSection({ c }) {
   const { i18n } = useTranslation();
-  const locale = ["ru", "en", "kk"].includes(i18n.language)
-    ? i18n.language
-    : "ru";
+  const language = (i18n.resolvedLanguage || i18n.language || "ru").split("-")[0];
+  const locale = ["ru", "en", "kk"].includes(language) ? language : "ru";
   const t = teamCopy[locale];
   return (
     <section className="section wrap team-section" id="team">
