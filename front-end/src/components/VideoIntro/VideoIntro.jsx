@@ -9,7 +9,7 @@ export default function VideoIntro() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     try {
-      if (sessionStorage.getItem(key)) return;
+      // if (sessionStorage.getItem(key)) return;
     } catch {}
     const frame = requestAnimationFrame(() => {
       try {
@@ -17,7 +17,7 @@ export default function VideoIntro() {
       } catch {}
       setVisible(true);
     });
-    const timeout = setTimeout(() => setVisible(false), 3000);
+    const timeout = setTimeout(() => setVisible(false), 5000);
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(timeout);
@@ -41,9 +41,9 @@ export default function VideoIntro() {
         onError={() => setVisible(false)}
         aria-hidden="true"
       />
-      <button type="button" onClick={() => setVisible(false)}>
+      {/* <button type="button" onClick={() => setVisible(false)}>
         {label} →
-      </button>
+      </button> */}
     </div>
   );
 }
