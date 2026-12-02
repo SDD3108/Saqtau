@@ -15,7 +15,7 @@ export function withSaqtauDoctor(config = {}) {
       const existing = (await config.rewrites?.()) || [];
 
       const routes = Array.isArray(existing)
-        ? { beforeFiles: [], afterFiles: existing, fallback: [] }
+        ? { beforeFiles: [], afterFiles: [], fallback: existing }
         : existing;
 
       return {

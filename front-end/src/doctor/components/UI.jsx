@@ -15,7 +15,7 @@ import { useLocale } from "@/src/doctor/locale/LocaleProvider";
 export function Brand({ doctor = false, href = "/" }) {
   return (
     <Link className="brand" href={href}>
-      <Image src="/doctor/logo.svg" alt="" width={36} height={36} />
+      <Image src="/doctor/logo.svg" alt="" width={36} height={36} style={{ width: 36, height: "auto" }} />
       <span>
         {doctor ? "Saqtau" : "Saqtau"}
         <b>{doctor ? "Dr" : "AI"}</b>
@@ -183,3 +183,4 @@ export function Table({ headers, children }) {
     </div>
   );
 }
+
