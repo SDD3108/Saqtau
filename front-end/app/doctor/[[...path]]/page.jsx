@@ -1,6 +1,6 @@
 import ClinicApp from "@/src/doctor/ClinicApp";
 export const metadata = {
-  title: "SaqtauDr · Clinic workspace",
+  title: "SaqtauDr",
   robots: { index: false, follow: false },
 };
 export default async function Page({ params }) {
