@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {priority,sortPatients,localDate,intakeStatus,adherence} from '../../src/doctor/api/domain.js';
+import {dateSchema,ageOn,patientSchema,medicationSchema} from '../../src/doctor/api/schemas.js';
+import {GET,POST} from '../../app/api/clinic/[...path]/route.js';
+test('attention priority keeps archived patients last',()=>{assert.equal(priority({status:'completed',flag:'critical'}),4);assert.deepEqual(sortPatients([{name:'A',flag:'normal'},{name:'B',flag:'critical'},{name:'C',unread:2}]).map(x=>x.name),['B','C','A'])});
+test('pending doses have an hour grace period',()=>{const now=Date.parse('2026-12-02T10:30:00Z');assert.equal(intakeStatus([{status:'pending',scheduledAt:'2026-12-02T10:00:00Z'}],now),'pending');assert.equal(intakeStatus([{status:'pending',scheduledAt:'2026-12-02T09:00:00Z'}],now),'skipped')});
+test('late taken counts and cancelled doses are excluded',()=>{assert.equal(adherence([{status:'taken',late:true},{status:'missed'},{status:'cancelled'}]),50);assert.equal(adherence([]),null)});
+test('patient local calendar date crosses UTC boundary',()=>assert.equal(localDate('Asia/Almaty',0,new Date('2026-12-01T21:00:00Z')),'2026-12-02'));
+test('calendar rejects impossible dates and computes birthday age',()=>{assert.equal(dateSchema.safeParse('2025-02-29').success,false);assert.equal(ageOn('2008-12-03',new Date('2026-12-02')),17)});
+test('patient requires email and international phone',()=>{const p={name:'Test',number:'123',birthDate:'1990-01-01',sex:'female',phone:'+77011234567',months:3,email:'test@example.com'};assert.equal(patientSchema.safeParse(p).success,true);assert.equal(patientSchema.safeParse({...p,email:''}).success,false);assert.equal(patientSchema.safeParse({...p,phone:'87011234567'}).success,false)});
+test('medication rejects duplicate times and reversed course',()=>{const m={name:'Test',dose:'Test',instructions:'',times:['08:00','08:00'],startDate:'2026-12-02',endDate:'2026-12-01'};assert.equal(medicationSchema.safeParse(m).success,false)});
+test('proxy denies unlisted administrative routes',async()=>{assert.equal((await GET(new Request('https://doctor.test/api/clinic/admin'),{params:Promise.resolve({path:['admin']})})).status,404)});
+test('proxy fails closed without backend configuration',async()=>{const old=process.env.CLINIC_API_URL;delete process.env.CLINIC_API_URL;try{assert.equal((await GET(new Request('https://doctor.test/api/clinic/auth/session'),{params:Promise.resolve({path:['auth','session']})})).status,503)}finally{if(old)process.env.CLINIC_API_URL=old}});
+test('proxy rejects cross-origin writes',async()=>{const old=process.env.CLINIC_API_URL;process.env.CLINIC_API_URL='https://api.example.com/api/v1/clinic';try{assert.equal((await POST(new Request('https://doctor.test/api/clinic/auth/login',{method:'POST',headers:{origin:'https://evil.test'}}),{params:Promise.resolve({path:['auth','login']})})).status,403)}finally{if(old)process.env.CLINIC_API_URL=old;else delete process.env.CLINIC_API_URL}});
