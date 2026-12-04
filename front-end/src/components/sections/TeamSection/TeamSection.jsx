@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { teamCopy } from "./teamCopy";
-
+import Link from "next/link";
 const advisors = [
   [
     "Kim Kyung-hee",
@@ -34,18 +34,20 @@ const advisors = [
     "Руководит исследованием виртуальной кардиореабилитации для сельских районов и ведёт исследования по цифровой медицине.",
     "Digital Health & Remote Care Advisor",
   ],
-]
+];
 const members = [
   {
     id: "yerkin",
     photo: "yerkin",
     name: "Yerkin Sayanur",
     translations: null,
+    link: "",
   },
   {
     id: "yerkezhan",
     photo: "yerkezhan",
     name: "Abil Yerkezhan",
+    link: "",
     translations: {
       ru: {
         role: "CMO / Менеджер продукта",
@@ -65,6 +67,7 @@ const members = [
     id: "damir",
     photo: "damir",
     name: "Satimov Damir",
+    link: "https://www.linkedin.com/in/damir-satimov-81402b308",
     translations: {
       ru: {
         role: "CTO / Ведущий разработчик",
@@ -84,6 +87,7 @@ const members = [
     id: "amirkhan",
     photo: "amirkhan",
     name: "Temirzhanov Amirkhan",
+    link: "",
     translations: {
       ru: {
         role: "COO",
@@ -103,6 +107,7 @@ const members = [
     id: "ismatulla",
     photo: "isma",
     name: "Akpar Ismatulla",
+    link: "",
     translations: {
       ru: {
         role: "COS",
@@ -122,6 +127,7 @@ const members = [
     id: "almansur",
     photo: "alma",
     name: "Yersaiyn Almansur",
+    link: "",
     translations: {
       ru: {
         role: "Backend-инженер",
@@ -141,6 +147,7 @@ const members = [
     id: "amina",
     photo: "amina",
     name: "Isabek Amina",
+    link: "",
     translations: {
       ru: {
         role: "CBDO",
@@ -160,6 +167,7 @@ const members = [
     id: "alish",
     photo: "alish",
     name: "Galymbek Alisher",
+    link: "",
     translations: {
       ru: {
         role: "UI/UX-дизайнер",
@@ -179,6 +187,7 @@ const members = [
     id: "arkat",
     photo: "arkat",
     name: "Asanov Arkat",
+    link: "",
     translations: {
       ru: {
         role: "CSO",
@@ -194,10 +203,12 @@ const members = [
       },
     },
   },
-]
+];
 export default function TeamSection({ c }) {
   const { i18n } = useTranslation();
-  const language = (i18n.resolvedLanguage || i18n.language || "ru").split("-")[0];
+  const language = (i18n.resolvedLanguage || i18n.language || "ru").split(
+    "-",
+  )[0];
   const locale = ["ru", "en", "kk"].includes(language) ? language : "ru";
   const t = teamCopy[locale];
   return (
@@ -210,34 +221,38 @@ export default function TeamSection({ c }) {
         </div>
       </div>
       <div className="founders">
-        {members.slice(0,9).map((member)=>{
-          const translated = member.translations ? member.translations[locale] || member.translations.ru : {role: c.founder,bio: c.founderBio};
+        {members.slice(0, 9).map((member) => {
+          const translated = member.translations
+            ? member.translations[locale] || member.translations.ru
+            : { role: c.founder, bio: c.founderBio };
           return (
-            <article key={member.id}>
-              {member.photo ? (
-                <Image
-                  unoptimized
-                  src={`/${member.photo}.png`}
-                  alt={member.name}
-                  width={350}
-                  height={350}
-                  loading="lazy"
-                />
-              ) : (
-                <div className="team-initials">
-                  {member.name
-                    .split(" ")
-                    .filter(Boolean)
-                    .map((part) => part[0])
-                    .join("")}
-                </div>
-              )}
+            <article key={member.id} onClick={() => {}}>
+              <Link href={member.link}>
+                {member.photo ? (
+                  <Image
+                    unoptimized
+                    src={`/${member.photo}.png`}
+                    alt={member.name}
+                    width={350}
+                    height={350}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="team-initials">
+                    {member.name
+                      .split(" ")
+                      .filter(Boolean)
+                      .map((part) => part[0])
+                      .join("")}
+                  </div>
+                )}
 
-              <div>
-                <span>{translated.role}</span>
-                <h3>{member.name}</h3>
-                <p>{translated.bio}</p>
-              </div>
+                <div>
+                  <span>{translated.role}</span>
+                  <h3>{member.name}</h3>
+                  <p>{translated.bio}</p>
+                </div>
+              </Link>
             </article>
           );
         })}
