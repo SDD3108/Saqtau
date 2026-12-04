@@ -144,7 +144,7 @@ export default function DoctorSection() {
       <Button className="primary-btn" asChild>
         <a href="/support">{t[2]}</a>
       </Button>
-      <a className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-white/15 px-5 py-3 text-sm font-semibold hover:bg-white/5" href="https://doctor.saqtauai.com">
+      <a className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-white/15 px-5 py-3 text-sm font-semibold hover:bg-white/5" href="https://saqtauai.com/doctor">
         {d.login}
       </a>
       <span className="text-sm text-[#ada8ba]">{d.only}</span>

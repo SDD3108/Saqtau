@@ -70,7 +70,7 @@ export const copy = {
       "Команда",
       "Поддержка"
     ],
-    "demo": "Стать тестировщиком",
+    "demo": "Скачать приложение",
     "eyebrow": "HEALTHTECH · СОЗДАНО В АСТАНЕ",
     "hero": [
       "Ближе к себе.",
@@ -217,7 +217,7 @@ export const copy = {
       ],
       [
         "Как начать пользоваться?",
-        "Нажмите «Стать тестировщиком» и выберите iOS или Android."
+        "Нажмите «Скачать приложение» и выберите iOS или Android."
       ],
       [
         "Где оставить отзыв?",
@@ -229,7 +229,7 @@ export const copy = {
       ]
     ],
     "ctaTitle": "Забота о себе\nначинается с вас.",
-    "ctaBody": "Присоединяйтесь к тестированию SaqtauAI на iOS и Android.",
+    "ctaBody": "Скачайте SaqtauAI в App Store или присоединитесь к тестированию на Android.",
     "footer": "Технология с вниманием к человеку.",
     "privacy": "Конфиденциальность",
     "close": "Закрыть",
@@ -276,7 +276,7 @@ export const copy = {
       "Team",
       "Support"
     ],
-    "demo": "Become a tester",
+    "demo": "Download the app",
     "eyebrow": "HEALTHTECH · BUILT IN ASTANA",
     "hero": [
       "Closer to yourself.",
@@ -423,7 +423,7 @@ export const copy = {
       ],
       [
         "How do I get started?",
-        "Select “Become a tester” and choose iOS or Android."
+        "Select “Download the app” and choose iOS or Android."
       ],
       [
         "Where can I share feedback?",
@@ -435,7 +435,7 @@ export const copy = {
       ]
     ],
     "ctaTitle": "Better care\nstarts with you.",
-    "ctaBody": "Join SaqtauAI testing on iOS and Android.",
+    "ctaBody": "Download SaqtauAI on the App Store or join testing on Android.",
     "footer": "Technology with a human heartbeat.",
     "privacy": "Privacy",
     "close": "Close",
@@ -482,7 +482,7 @@ export const copy = {
       "Команда",
       "Қолдау"
     ],
-    "demo": "Тестілеуге қосылу",
+    "demo": "Қолданбаны жүктеу",
     "eyebrow": "HEALTHTECH · АСТАНАДА ЖАСАЛҒАН",
     "hero": [
       "Өзіңізге жақын.",
@@ -629,7 +629,7 @@ export const copy = {
       ],
       [
         "Қалай бастауға болады?",
-        "«Тестілеуші болу» түймесін басып, iOS немесе Android таңдаңыз."
+        "«Қолданбаны жүктеу» түймесін басып, iOS немесе Android таңдаңыз."
       ],
       [
         "Пікірді қайда жіберуге болады?",
@@ -641,7 +641,7 @@ export const copy = {
       ]
     ],
     "ctaTitle": "Өзіңізге қамқорлық\nсізден басталады.",
-    "ctaBody": "iOS және Android жүйелерінде SaqtauAI тестілеуіне қосылыңыз.",
+    "ctaBody": "SaqtauAI қолданбасын App Store дүкенінен жүктеңіз немесе Android жүйесінде тестілеуге қосылыңыз.",
     "footer": "Адамға көңіл бөлетін технология.",
     "privacy": "Құпиялылық",
     "close": "Жабу",
@@ -727,3 +727,4 @@ export const screens = [
   "notifications",
   "settings"
 ];
+

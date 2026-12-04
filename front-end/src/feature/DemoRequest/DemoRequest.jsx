@@ -11,22 +11,22 @@ import { useSiteStore } from "@/src/store/DemoStore/demoStore";
 
 const translations = {
   ru: {
-    title: "Стать тестировщиком",
+    title: "Скачать приложение",
     description:
-      "Выберите вашу платформу и присоединяйтесь к тестированию SaqtauAI.",
-    ios: "Присоединиться через TestFlight",
+      "iOS — приложение в App Store. Android — участие в тестировании через Google Play.",
+    ios: "Скачать в App Store",
     android: "Открыть в Google Play",
   },
   en: {
-    title: "Become a tester",
-    description: "Choose your platform and join SaqtauAI testing.",
-    ios: "Join through TestFlight",
+    title: "Download the app",
+    description: "iOS — available on the App Store. Android — join testing through Google Play.",
+    ios: "Download on the App Store",
     android: "Open in Google Play",
   },
   kk: {
-    title: "Тестілеуге қосылу",
-    description: "Платформаңызды таңдап, SaqtauAI тестілеуіне қосылыңыз.",
-    ios: "TestFlight арқылы қосылу",
+    title: "Қолданбаны жүктеу",
+    description: "iOS — қолданба App Store дүкенінде. Android — Google Play арқылы тестілеуге қосылыңыз.",
+    ios: "App Store дүкенінен жүктеу",
     android: "Google Play арқылы ашу",
   },
 };
@@ -35,7 +35,7 @@ const platforms = [
   {
     id: "ios",
     name: "iOS",
-    href: "https://testflight.apple.com/join/K8VsqZzU",
+    href: "https://apps.apple.com/kz/app/saqtau-ai/id6818860451?l=ru",
   },
   {
     id: "android",
@@ -101,3 +101,4 @@ export default function DemoForm({ locale = "ru" }) {
     </Dialog>
   );
 }
+
