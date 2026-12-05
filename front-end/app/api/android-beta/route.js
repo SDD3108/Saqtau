@@ -10,7 +10,7 @@ async function proxy(request) {
   if (!base) return fail(503);
   let url;
   try {
-    url = new URL(base);
+    url = new URL("/api/android-beta",base);
     if (
       url.protocol !== "https:" &&
       !(
