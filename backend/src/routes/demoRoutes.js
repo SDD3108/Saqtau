@@ -1,7 +1,13 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import { demoSchema } from "../validation/demoSchema.js";
-export function createDemoRoutes({ database, tokens, origin, limit = 100 }) {
+export function createDemoRoutes({
+  database,
+  tokens,
+  origin,
+  limit = 100,
+  schema = demoSchema,
+}) {
   const router = Router();
   router.use((req, res, next) => {
     res.setHeader("Cache-Control", "no-store");
@@ -28,7 +34,7 @@ export function createDemoRoutes({ database, tokens, origin, limit = 100 }) {
       return res.status(403).json({ error: "origin" });
     if (!req.is("application/json"))
       return res.status(415).json({ error: "content_type" });
-    const parsed = demoSchema.safeParse(req.body);
+    const parsed = schema.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ error: "validation" });
     const authorization = req.headers.authorization || "";
     if (!authorization.startsWith("Bearer "))

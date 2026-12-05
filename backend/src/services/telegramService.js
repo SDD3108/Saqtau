@@ -26,10 +26,9 @@ export function startTelegramWorker(
         if (!row) return;
   
         const text = [
-          "Новая заявка — SaqtauAI",
+          row.request_type === "android-beta" ? "Android — заявка на закрытое тестирование SaqtauAI" : "Новая заявка — SaqtauAI",
           "",
-          `Имя: ${row.first_name}`,
-          `Фамилия: ${row.last_name}`,
+          ...(row.request_type === "android-beta" ? ["Добавьте этот Google-аккаунт в тестировщики и отправьте приглашение в течение часа."] : [`Имя: ${row.first_name}`, `Фамилия: ${row.last_name}`]),
           `Email: ${row.email}`,
           `Язык: ${row.locale}`,
           `Дата: ${new Date(row.created_at).toLocaleString("ru-RU", {

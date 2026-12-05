@@ -34,7 +34,7 @@ const advisors = [
     "Руководит исследованием виртуальной кардиореабилитации для сельских районов и ведёт исследования по цифровой медицине.",
     "Digital Health & Remote Care Advisor",
   ],
-];
+]
 const members = [
   {
     id: "yerkin",
@@ -203,7 +203,7 @@ const members = [
       },
     },
   },
-];
+]
 export default function TeamSection({ c }) {
   const { i18n } = useTranslation();
   const language = (i18n.resolvedLanguage || i18n.language || "ru").split(

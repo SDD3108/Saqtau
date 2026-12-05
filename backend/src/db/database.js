@@ -23,7 +23,16 @@ export function openDatabase(filename) {
       created_at TEXT NOT NULL
     );
 
-    CREATE TABLE IF NOT EXISTS telegram_queue (
+    CREATE TABLE IF NOT EXISTS android_beta_requests (
+ id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, locale TEXT NOT NULL,
+ consent_version TEXT NOT NULL, created_at TEXT NOT NULL
+ );
+ CREATE TRIGGER IF NOT EXISTS queue_android_beta
+ AFTER INSERT ON android_beta_requests
+ BEGIN
+ INSERT OR IGNORE INTO telegram_queue(request_id) VALUES(NEW.id);
+ END;
+ CREATE TABLE IF NOT EXISTS telegram_queue (
       request_id TEXT PRIMARY KEY,
       next_attempt INTEGER NOT NULL DEFAULT 0
     );
@@ -46,6 +55,17 @@ export function openDatabase(filename) {
   `);
 
   return {
+    saveAndroidBeta(data, id) {
+      db.prepare(
+        "INSERT INTO android_beta_requests (id,email,locale,consent_version,created_at) VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING",
+      ).run(
+        id,
+        data.email,
+        data.locale,
+        "android-beta-2026-12-05",
+        new Date().toISOString(),
+      );
+    },
     save(data, id) {
       insert.run(
         id,
@@ -59,28 +79,36 @@ export function openDatabase(filename) {
     },
 
     nextNotification() {
-      return db.prepare(`
+      return db
+        .prepare(
+          `
         SELECT d.*
         FROM telegram_queue q
-        JOIN demo_requests d ON d.id = q.request_id
+        JOIN (
+ SELECT *, 'demo' AS request_type FROM demo_requests
+ UNION ALL
+ SELECT id, '' AS first_name, '' AS last_name, email, locale, consent_version, created_at, 'android-beta' AS request_type FROM android_beta_requests
+ ) d ON d.id = q.request_id
         WHERE q.next_attempt <= ?
         ORDER BY d.created_at
         LIMIT 1
-      `).get(Date.now());
+      `,
+        )
+        .get(Date.now());
     },
 
     notificationSent(id) {
-      db.prepare(
-        "DELETE FROM telegram_queue WHERE request_id = ?",
-      ).run(id);
+      db.prepare("DELETE FROM telegram_queue WHERE request_id = ?").run(id);
     },
 
     notificationFailed(id, delay) {
-      db.prepare(`
+      db.prepare(
+        `
         UPDATE telegram_queue
         SET next_attempt = ?
         WHERE request_id = ?
-      `).run(Date.now() + delay, id);
+      `,
+      ).run(Date.now() + delay, id);
     },
 
     close() {
@@ -88,9 +116,8 @@ export function openDatabase(filename) {
     },
 
     count() {
-      return db.prepare(
-        "SELECT count(*) AS count FROM demo_requests",
-      ).get().count;
+      return db.prepare("SELECT count(*) AS count FROM demo_requests").get()
+        .count;
     },
   };
 }
